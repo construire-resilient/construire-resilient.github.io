@@ -1,0 +1,10 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';
+import {homeSchema,resourceSchema} from '../src/lib/content/schema.ts';import {parseSiteUrl} from '../src/lib/config/site-url.mjs';import {parseContactUrl,parseContributionUrl} from '../src/lib/config/contact-url.mjs';
+const home=JSON.parse(readFileSync('content/home.json'));const resource=JSON.parse(readFileSync('content/resources/cirkla.json'));
+test('homepage passes validation',()=>assert.deepEqual(homeSchema.parse(home),home));
+test('invalid homepage is rejected',()=>{for(const v of [{},{...home,intro:'  '},{...home,bad:'x'}])assert.equal(homeSchema.safeParse(v).success,false)});
+test('resource valid and invalid URL or facet rejected',()=>{assert.equal(resourceSchema.safeParse(resource).success,true);assert.equal(resourceSchema.safeParse({...resource,url:'javascript:alert(1)'}).success,false);assert.equal(resourceSchema.safeParse({...resource,territories:['faux']}).success,false)});
+test('origin must be HTTPS without path',()=>{assert.equal(parseSiteUrl('https://example.org/'),'https://example.org');for(const x of ['http://example.org','https://example.org/x'])assert.throws(()=>parseSiteUrl(x))});
+test('contact URL validates exact HTTPS route',()=>{assert.equal(parseContactUrl(''),'');assert.equal(parseContactUrl('https://api.bacworks.ch/v1/contact/'),'https://api.bacworks.ch/v1/contact/');for(const x of ['http://api.bacworks.ch/v1/contact/','https://api.bacworks.ch/v1/contact','https://api.bacworks.ch/v1/contact/?a=b'])assert.throws(()=>parseContactUrl(x))});
+
+test('contribution URL validates exact HTTPS route',()=>{assert.equal(parseContributionUrl(''),'');assert.equal(parseContributionUrl('https://api.bacworks.ch/v1/contribution/'),'https://api.bacworks.ch/v1/contribution/');for(const x of ['http://api.bacworks.ch/v1/contribution/','https://api.bacworks.ch/v1/contribution','https://api.bacworks.ch/v1/contact/'])assert.throws(()=>parseContributionUrl(x))});

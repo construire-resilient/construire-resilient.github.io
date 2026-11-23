@@ -1,0 +1,10 @@
+---
+import Base from '../../layouts/Base.astro';
+import {getLegal,getResources} from '../../lib/content';
+import SiteHeader from '../../components/SiteHeader.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+const legal=await getLegal();
+const resources=await getResources();
+const searchData=JSON.stringify(resources.map(({title,categoryLabel,keywords})=>({title,categoryLabel,keywords}))).replace(/</g,'\\u003c');
+---
+<Base title="Mentions légales | Construire Résilient" description="Informations à compléter avant la mise en ligne." legalNavigation><SiteHeader /><script type="application/json" id="header-search-data" set:html={searchData} /><main class="wrap legal-page" id="contenu"><h1>Mentions légales</h1><p>{legal.notice}</p><h2>Responsable du site</h2><p>{legal.publisher}</p><h2>Hébergement</h2><p>{legal.hosting}</p><h2>Contenus et droits</h2><p>{legal.copyright}</p><p><a href="/">Retour à l’accueil</a></p></main><SiteFooter /></Base>

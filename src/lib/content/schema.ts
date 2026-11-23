@@ -1,0 +1,7 @@
+import { z } from 'zod';
+const nonBlank = z.string().refine(s=>s.trim().length>0,'Champ obligatoire');
+const safeUrl = z.url().refine(s=>/^https?:\/\//i.test(s),'Adresse HTTP ou HTTPS requise');
+export const homeSchema=z.strictObject({headlinePrefix:nonBlank,headlineEmphasis:nonBlank,headlineSuffix:nonBlank,intro:nonBlank,visionHeading:nonBlank,visionLead:nonBlank,visionParagraph1:nonBlank,visionParagraph2:nonBlank,visionParagraph3:nonBlank,aboutHeading:nonBlank,aboutParagraph2:nonBlank,directoryHeading:nonBlank,directoryIntro:nonBlank,seoTitle:nonBlank,seoDescription:nonBlank});
+export const resourceSchema=z.strictObject({title:nonBlank,description:nonBlank,categoryLabel:nonBlank,url:safeUrl,keywords:z.string(),themes:z.array(z.enum(['circularite','energie','outils','reseaux'])),profiles:z.array(z.enum(['maitre','architecte','ingenieur','entreprise','fournisseur'])),moments:z.array(z.enum(['definir','concevoir','realiser','exploiter'])),territories:z.array(z.enum(['non-renseigne','national','romandie','vaud','geneve','fribourg','valais','neuchatel','jura','berne'])),agendaUrl:safeUrl.nullable(),lastVerified:z.string().nullable(),featured:z.boolean(),order:z.number().int().nonnegative()});
+
+export const legalSchema=z.strictObject({notice:nonBlank,publisher:nonBlank,hosting:nonBlank,copyright:nonBlank,privacyNotice:nonBlank,controller:nonBlank,forms:nonBlank,services:nonBlank,rights:nonBlank});

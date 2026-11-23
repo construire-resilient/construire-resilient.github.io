@@ -1,0 +1,28 @@
+{
+  "title": "Salza",
+  "description": "Une plateforme d’offres et de demandes d’éléments de construction de réemploi.",
+  "categoryLabel": "Réemploi · Plateforme",
+  "url": "https://salza.ch/fr/bauteil-plattform",
+  "keywords": "réemploi plateforme composants éléments de construction",
+  "themes": [
+    "circularite",
+    "outils"
+  ],
+  "profiles": [
+    "entreprise",
+    "architecte",
+    "ingenieur",
+    "fournisseur"
+  ],
+  "moments": [
+    "concevoir",
+    "realiser"
+  ],
+  "territories": [
+    "non-renseigne"
+  ],
+  "agendaUrl": null,
+  "lastVerified": null,
+  "featured": false,
+  "order": 3
+}

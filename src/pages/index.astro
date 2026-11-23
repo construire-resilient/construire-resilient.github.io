@@ -1,0 +1,5 @@
+---
+import Base from '../layouts/Base.astro'; import SiteContent from '../components/SiteContent.astro'; import {getHome,getResources} from '../lib/content';
+const home=await getHome(),resources=await getResources();
+---
+<Base title={home.seoTitle} description={home.seoDescription} interactive><SiteContent home={home} resources={resources} isDirectory={false}/></Base>
