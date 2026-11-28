@@ -4,4 +4,4 @@ interface Props {resource:Resource}
 const {resource:r}=Astro.props;
 const words=r.title.split(' ');const last=words.pop();const first=words.join(' ');
 ---
-<tr data-name={r.title}><th scope="row"><a class="resource-title-link" href={r.url} target="_blank" rel="noopener noreferrer" aria-label={`Visiter la ressource ${r.title} (nouvel onglet)`}>{first && <>{first} </>}<span class="title-end">{last} <svg aria-hidden="true" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M13 4h7v7M20 4l-9 9M18 13v6H5V6h6" /></svg></span></a></th><td>{r.description}</td><td>{r.categoryLabel}</td></tr>
+<tr data-name={r.title}><th scope="row"><a class="resource-title-link" href={r.url} target="_blank" rel="noopener noreferrer" aria-label={`Visiter la ressource ${r.title} (nouvel onglet)`}>{first && <>{first} </>}<span class="title-end">{last} <svg aria-hidden="true" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M13 4h7v7M20 4l-9 9M18 13v6H5V6h6" /></svg></span></a></th><td>{r.description}</td><td>{r.categoryLabel}</td><td>{r.publisher.name}</td></tr>

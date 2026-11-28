@@ -3,6 +3,7 @@
   "description": "Une plateforme d’offres et de demandes d’éléments de construction de réemploi.",
   "categoryLabel": "Réemploi · Plateforme",
   "url": "https://salza.ch/fr/bauteil-plattform",
+  "publisher": "salza",
   "keywords": "réemploi plateforme composants éléments de construction",
   "themes": [
     "circularite",

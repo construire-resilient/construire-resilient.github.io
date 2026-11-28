@@ -51,6 +51,14 @@ export const terms = {
   ]),
 } as const;
 
+// Nature des organisations (collection `organisations`), informative : pas de filtre pour l'instant.
+export const organisationKinds = [
+  { value: 'association', label: 'Association ou réseau' },
+  { value: 'administration', label: 'Administration publique' },
+  { value: 'recherche', label: 'Recherche et formation' },
+  { value: 'entreprise', label: 'Entreprise' },
+] as const;
+
 export type FacetId = keyof typeof terms;
 export type TermSlug<F extends FacetId> = (typeof terms)[F][number]['slug'];
 
@@ -71,6 +79,7 @@ export const filterGroups = [
   { id: 'territoire', label: 'Territoire', summary: 'Tous les territoires', instruction: 'Choisir un ou plusieurs territoires', facets: ['territoire'] },
 ] as const satisfies readonly { id: string; label: string; summary: string; instruction: string; facets: readonly FacetId[] }[];
 
+export const kindValues = organisationKinds.map((k) => k.value) as unknown as [(typeof organisationKinds)[number]['value'], ...(typeof organisationKinds)[number]['value'][]];
 export const facetIds = Object.keys(terms) as FacetId[];
 export const slugs = <F extends FacetId>(facet: F) => terms[facet].map((x) => x.slug) as unknown as [TermSlug<F>, ...TermSlug<F>[]];
 export const termOptions = (facet: FacetId) => terms[facet].map((x) => ({ label: x.label, value: x.slug }));
