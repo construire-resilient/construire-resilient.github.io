@@ -6,6 +6,9 @@
   "keywords": "réemploi matériaux suisse formation",
   "themes": [
     "circularite",
+    "reemploi"
+  ],
+  "types": [
     "reseaux"
   ],
   "profiles": [
@@ -17,6 +20,7 @@
   ],
   "moments": [
     "definir",
+    "diagnostiquer",
     "concevoir",
     "realiser",
     "exploiter"

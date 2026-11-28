@@ -5,7 +5,9 @@
   "url": "https://atlas-regenmat.ch/#/",
   "keywords": "biosourcés géosourcés matériaux carte suisse",
   "themes": [
-    "circularite",
+    "circularite"
+  ],
+  "types": [
     "outils"
   ],
   "profiles": [
@@ -16,9 +18,7 @@
     "concevoir",
     "realiser"
   ],
-  "territories": [
-    "non-renseigne"
-  ],
+  "territories": [],
   "agendaUrl": null,
   "lastVerified": null,
   "featured": true,

@@ -1,0 +1,30 @@
+{
+  "title": "Déchets de chantier (Vaud)",
+  "description": "Les règles cantonales de gestion des déchets de chantier, l’indication des filières d’élimination dans la demande de permis et une présentation du réemploi d’éléments de construction.",
+  "categoryLabel": "Réemploi · Cadre légal",
+  "url": "https://www.vd.ch/environnement/dechets/dechets-de-chantier",
+  "keywords": "OLED permis de construire démolition déconstruction recyclage",
+  "themes": [
+    "circularite",
+    "reemploi"
+  ],
+  "types": [
+    "cadre-legal"
+  ],
+  "profiles": [
+    "maitre",
+    "architecte",
+    "entreprise"
+  ],
+  "moments": [
+    "diagnostiquer",
+    "concevoir"
+  ],
+  "territories": [
+    "vaud"
+  ],
+  "agendaUrl": null,
+  "lastVerified": null,
+  "featured": false,
+  "order": 9
+}

@@ -5,7 +5,9 @@
   "url": "https://www.ecobau.ch/fr/instruments/construction-durable/smeo",
   "keywords": "smeo sméo évaluation bâtiment projet énergie vaud",
   "themes": [
-    "energie",
+    "energie"
+  ],
+  "types": [
     "outils"
   ],
   "profiles": [
@@ -18,9 +20,7 @@
     "concevoir",
     "exploiter"
   ],
-  "territories": [
-    "non-renseigne"
-  ],
+  "territories": [],
   "agendaUrl": null,
   "lastVerified": null,
   "featured": false,

@@ -5,7 +5,9 @@
   "url": "https://www.minergie.ch/fr",
   "keywords": "énergie efficacité solaire label rénovation suisse",
   "themes": [
-    "energie",
+    "energie"
+  ],
+  "types": [
     "reseaux"
   ],
   "profiles": [

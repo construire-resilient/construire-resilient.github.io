@@ -6,6 +6,9 @@
   "keywords": "réemploi plateforme composants éléments de construction",
   "themes": [
     "circularite",
+    "reemploi"
+  ],
+  "types": [
     "outils"
   ],
   "profiles": [
@@ -18,9 +21,7 @@
     "concevoir",
     "realiser"
   ],
-  "territories": [
-    "non-renseigne"
-  ],
+  "territories": [],
   "agendaUrl": null,
   "lastVerified": null,
   "featured": false,

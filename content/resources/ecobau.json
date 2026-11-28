@@ -5,7 +5,9 @@
   "url": "https://www.ecobau.ch/fr/",
   "keywords": "écologie construction cycle de vie matériaux suisse",
   "themes": [
-    "circularite",
+    "circularite"
+  ],
+  "types": [
     "outils"
   ],
   "profiles": [
@@ -20,9 +22,7 @@
     "realiser",
     "exploiter"
   ],
-  "territories": [
-    "non-renseigne"
-  ],
+  "territories": [],
   "agendaUrl": null,
   "lastVerified": null,
   "featured": false,
