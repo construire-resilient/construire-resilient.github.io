@@ -22,7 +22,9 @@
     "realiser",
     "exploiter"
   ],
-  "territories": [],
+  "territories": [
+    "national"
+  ],
   "lastVerified": null,
   "featured": false,
   "order": 4

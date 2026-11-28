@@ -18,7 +18,9 @@
     "concevoir",
     "realiser"
   ],
-  "territories": [],
+  "territories": [
+    "national"
+  ],
   "lastVerified": null,
   "featured": true,
   "order": 1

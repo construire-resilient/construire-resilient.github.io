@@ -36,8 +36,8 @@ export const terms = {
     { slug: 'realiser', label: 'Réaliser' },
     { slug: 'exploiter', label: 'Exploiter et entretenir' },
   ]),
-  // Territoire vide = non renseigné. « national » et « romandie » couvrent leurs descendants
-  // mais ne sont pas proposés comme choix dans les filtres.
+  // Territoire obligatoire : « national » (toute la Suisse) pour une portée nationale.
+  // « national » et « romandie » couvrent leurs descendants mais ne sont pas proposés comme choix dans les filtres.
   territoire: t([
     { slug: 'national', label: 'National', selectable: false },
     { slug: 'romandie', label: 'Suisse romande', parent: 'national', selectable: false },
@@ -68,7 +68,7 @@ export const facets = {
   type: { label: 'Types', field: 'types', required: true },
   profil: { label: 'Profils', field: 'profiles', required: true },
   moment: { label: 'Moments du projet', field: 'moments', required: true },
-  territoire: { label: 'Territoires', field: 'territories', required: false },
+  territoire: { label: 'Territoires', field: 'territories', required: true },
 } as const satisfies Record<FacetId, { label: string; field: string; required: boolean }>;
 
 // Groupes affichés dans le répertoire ; `id` sert aux attributs data-facet.
