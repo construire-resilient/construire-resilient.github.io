@@ -1,10 +1,9 @@
 {
   "title": "Atlas of Regenerative Materials",
   "description": "Un atlas des matériaux biosourcés et géosourcés, des ressources aux projets.",
-  "categoryLabel": "Matériaux · Outil",
   "url": "https://atlas-regenmat.ch/#/",
   "publisher": "eth-zurich",
-  "keywords": "biosourcés géosourcés matériaux carte suisse",
+  "keywords": "carte AREMA regenmat",
   "themes": [
     "circularite"
   ],

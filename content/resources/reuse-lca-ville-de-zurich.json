@@ -1,10 +1,9 @@
 {
-  "title": "Reuse-LCA (Ville de Zurich)",
+  "title": "Reuse-LCA",
   "description": "Une étude sur la rénovation de menuiseries : réutiliser les cadres de fenêtres existants, avec nouveau vitrage et nouveaux joints, réduit les émissions de gaz à effet de serre.",
-  "categoryLabel": "Réemploi · Étude",
   "url": "https://www.stadt-zuerich.ch/content/dam/web/de/aktuell/publikationen/2026/studien-netto-null/reuse-lca-studie.pdf",
   "publisher": "ville-de-zurich",
-  "keywords": "menuiseries fenêtres vitrage analyse de cycle de vie",
+  "keywords": "ACV analyse de cycle de vie",
   "themes": [
     "reemploi",
     "transformation-bati"

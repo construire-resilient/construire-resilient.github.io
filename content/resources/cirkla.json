@@ -1,10 +1,9 @@
 {
   "title": "Cirkla",
   "description": "Un réseau suisse dédié au réemploi dans la construction, avec des ressources et des formations.",
-  "categoryLabel": "Réemploi · Réseau",
   "url": "https://www.cirkla.ch/",
   "publisher": "cirkla",
-  "keywords": "réemploi matériaux suisse formation",
+  "keywords": "",
   "themes": [
     "circularite",
     "reemploi"

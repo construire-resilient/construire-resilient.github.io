@@ -1,10 +1,11 @@
 ---
 import Base from '../../layouts/Base.astro';
 import {getLegal,getResources} from '../../lib/content';
+import {resourceLabel,searchText} from '../../lib/content/vocabulary.ts';
 import SiteHeader from '../../components/SiteHeader.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
 const legal=await getLegal();
 const resources=await getResources();
-const searchData=JSON.stringify(resources.map(({title,categoryLabel,keywords})=>({title,categoryLabel,keywords}))).replace(/</g,'\\u003c');
+const searchData=JSON.stringify(resources.map((r)=>({title:r.title,label:resourceLabel(r),keywords:searchText(r)}))).replace(/</g,'\\u003c');
 ---
 <Base title="Politique de confidentialité | Construire Résilient" description="Informations à compléter avant la mise en ligne." legalNavigation><SiteHeader /><script type="application/json" id="header-search-data" set:html={searchData} /><main class="wrap legal-page" id="contenu"><h1>Politique de confidentialité</h1><p>{legal.privacyNotice}</p><h2>Responsable et contact</h2><p>{legal.controller}</p><h2>Formulaires</h2><p>{legal.forms}</p><h2>Journaux et services facultatifs</h2><p>{legal.services}</p><h2>Vos droits</h2><p>{legal.rights}</p><p><a href="/">Retour à l’accueil</a></p></main><SiteFooter /></Base>

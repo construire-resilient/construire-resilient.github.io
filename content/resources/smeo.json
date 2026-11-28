@@ -1,10 +1,9 @@
 {
   "title": "SméO",
   "description": "Un outil d’évaluation de la durabilité d’un projet tout au long de son cycle de vie.",
-  "categoryLabel": "Évaluation · Outil",
   "url": "https://www.ecobau.ch/fr/instruments/construction-durable/smeo",
   "publisher": "ecobau",
-  "keywords": "smeo sméo évaluation bâtiment projet énergie vaud",
+  "keywords": "",
   "themes": [
     "energie"
   ],

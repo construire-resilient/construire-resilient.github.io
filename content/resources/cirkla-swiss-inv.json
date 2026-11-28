@@ -1,10 +1,9 @@
 {
-  "title": "Swiss-Inv (Cirkla)",
+  "title": "Swiss-Inv",
   "description": "Un manuel de la méthode d’inventaire des matériaux à réemployer avant une rénovation ou une démolition, avec la structure de données Swiss-Inv.",
-  "categoryLabel": "Réemploi · Outil",
   "url": "https://www.cirkla.ch/publications-outils/swiss-inv/",
   "publisher": "cirkla",
-  "keywords": "inventaire diagnostic avant démolition matériaux réemployables swiss-inv",
+  "keywords": "réemployables",
   "themes": [
     "reemploi"
   ],

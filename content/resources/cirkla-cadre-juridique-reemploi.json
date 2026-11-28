@@ -1,10 +1,9 @@
 {
-  "title": "Cadre juridique du réemploi (Cirkla et Innosuisse)",
+  "title": "Cadre juridique du réemploi",
   "description": "Des documents types pour réemployer des éléments de construction : conventions de transfert, clauses de démontage et de remise en place, fiches sur la responsabilité et les autorisations.",
-  "categoryLabel": "Réemploi · Cadre légal",
   "url": "https://www.cirkla.ch/publications-outils/projet-innosuisse/",
   "publisher": "cirkla",
-  "keywords": "contrat convention de transfert responsabilité autorisation innosuisse clauses",
+  "keywords": "contrat responsabilité autorisation innosuisse",
   "themes": [
     "reemploi"
   ],

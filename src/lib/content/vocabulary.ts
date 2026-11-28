@@ -122,3 +122,9 @@ export function checkResources(resources: readonly (ResourceTerms & { title: str
   }
   return { errors, notes };
 }
+
+// Étiquette affichée au-dessus du titre : organisation puis types (ordre du vocabulaire).
+export const typeLabels = (r: { types: readonly string[] }) => terms.type.filter((x) => r.types.includes(x.slug)).map((x) => x.label);
+export const resourceLabel = (r: { types: readonly string[]; publisher: { name: string } }) => [r.publisher.name, typeLabels(r).join(', ')].filter(Boolean).join(' · ');
+// Texte de recherche invisible : mots-clés libres, organisation et synonymes des termes.
+export const searchText = (r: ResourceTerms & { keywords: string; publisher: { name: string } }) => [r.keywords, r.publisher.name, ...synonymsFor(r)].join(' ').trim();

@@ -1,10 +1,9 @@
 {
-  "title": "Programme Bâtiments (Vaud)",
+  "title": "Programme Bâtiments",
   "description": "Les subventions du canton de Vaud pour les rénovations énergétiques et les énergies renouvelables, avec les montants et conditions de chaque mesure.",
-  "categoryLabel": "Énergie · Programme de soutien",
   "url": "http://www.vd.ch/themes/environnement/energie/subventions-programme-batiments",
   "publisher": "etat-de-vaud",
-  "keywords": "propriétaires communes rénovation énergétique",
+  "keywords": "propriétaires communes",
   "themes": [
     "energie",
     "transformation-bati"

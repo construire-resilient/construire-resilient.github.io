@@ -1,10 +1,10 @@
 ---
 import type {Resource} from '../lib/content';
-import {synonymsFor} from '../lib/content/vocabulary.ts';
+import {resourceLabel,searchText} from '../lib/content/vocabulary.ts';
 interface Props {resource:Resource; preview?:boolean}
 const {resource:r}=Astro.props;
-const search=[r.keywords,r.publisher.name,...synonymsFor(r)].join(' ').trim();
+const search=searchText(r);
 ---
 <article class="card" data-categories={[...r.themes,...r.types].join(' ')} data-profils={r.profiles.join(' ')} data-moments={r.moments.join(' ')} data-search={search} data-territoires={r.territories.join(' ')} data-agenda-url={r.agendaUrl || ''} data-last-verified={r.lastVerified || ''}>
-<p class="tag">{r.publisher.name} · {r.categoryLabel}</p><h3>{r.title}</h3><p>{r.description}</p><a class="text-link" href={r.url} target="_blank" rel="noopener noreferrer" aria-label={`Visiter la ressource ${r.title} (nouvel onglet)`}>Visiter la ressource <span aria-hidden="true">↗</span></a>
+<p class="tag">{resourceLabel(r)}</p><h3>{r.title}</h3><p>{r.description}</p><a class="text-link" href={r.url} target="_blank" rel="noopener noreferrer" aria-label={`Visiter la ressource ${r.title} (nouvel onglet)`}>Visiter la ressource <span aria-hidden="true">↗</span></a>
 </article>

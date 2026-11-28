@@ -1,10 +1,9 @@
 {
   "title": "ecobau",
   "description": "Des instruments et des ressources pour planifier et construire de façon plus durable.",
-  "categoryLabel": "Construction durable · Outils",
   "url": "https://www.ecobau.ch/fr/",
   "publisher": "ecobau",
-  "keywords": "écologie construction cycle de vie matériaux suisse",
+  "keywords": "écologie cycle de vie matériaux eco-bau",
   "themes": [
     "circularite"
   ],

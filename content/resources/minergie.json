@@ -1,10 +1,9 @@
 {
   "title": "Minergie",
   "description": "Des standards suisses et des informations sur l’efficacité énergétique des bâtiments.",
-  "categoryLabel": "Énergie · Bâtiment",
   "url": "https://www.minergie.ch/fr",
   "publisher": "association-minergie",
-  "keywords": "énergie efficacité solaire label rénovation suisse",
+  "keywords": "label solaire rénovation",
   "themes": [
     "energie"
   ],
