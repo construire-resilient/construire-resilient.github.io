@@ -19,3 +19,20 @@ services:
       timeout: 3s
       retries: 3
       start_period: 5s
+    networks: [gateway]
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=${TRAEFIK_NETWORK:-comonway_gateway}
+      - traefik.http.routers.construire-resilient-web.rule=Host(`${TRAEFIK_HOST:-example.invalid}`)
+      - traefik.http.routers.construire-resilient-web.entrypoints=websecure
+      - traefik.http.routers.construire-resilient-web.tls=true
+      - traefik.http.routers.construire-resilient-web.tls.certresolver=letsencrypt
+      - traefik.http.routers.construire-resilient-web.middlewares=security-headers@file,crowdsec-bouncer@file,construire-resilient-web-rate@docker
+      - traefik.http.middlewares.construire-resilient-web-rate.ratelimit.average=10
+      - traefik.http.middlewares.construire-resilient-web-rate.ratelimit.period=1m
+      - traefik.http.middlewares.construire-resilient-web-rate.ratelimit.burst=10
+      - traefik.http.services.construire-resilient-web.loadbalancer.server.port=80
+networks:
+  gateway:
+    external: true
+    name: ${TRAEFIK_NETWORK:-comonway_gateway}
