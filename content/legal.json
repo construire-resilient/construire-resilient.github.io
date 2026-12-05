@@ -1,11 +1,11 @@
 {
   "notice": "Cette page est un document de travail. Les informations ci-dessous doivent être complétées et validées avant la mise en ligne.",
-  "publisher": "Nom ou entité, adresse et coordonnées : à confirmer.",
-  "hosting": "Hébergeur du site et de ses services : à confirmer selon l’infrastructure retenue.",
+  "publisher": "Responsable du site et du traitement des données : Sylvain Braine. Adresse : C/O Impact Hub Lausanne, Av. Bergières 10, 1004 Lausanne, Suisse. Contact : contact@construire-resilient.ch.",
+  "hosting": "Hébergeur : Infomaniak Network SA, Rue Eugène-Marziano 25, 1227 Genève, Suisse (www.infomaniak.com).",
   "copyright": "Les conditions de réutilisation des textes, des images, du symbole et des ressources tierces restent à vérifier. Les liens vers des ressources externes ne constituent pas des partenariats.",
   "privacyNotice": "Cette page est un document de travail, à compléter et à faire valider avant la mise en ligne. Elle ne décrit pas encore une politique définitive.",
-  "controller": "Identité et coordonnées du responsable du traitement : à confirmer.",
-  "forms": "Les données, finalités, destinataires, hébergement et durées de conservation des messages et contributions doivent être définis selon les services effectivement mis en place. L’activation des formulaires et les traitements effectifs doivent être validés avant publication.",
-  "services": "Les éventuels journaux d’hébergement, services de mesure et de gestion du consentement, lieux de traitement et transferts restent à documenter avant activation.",
-  "rights": "Les modalités d’exercice des droits et le contact compétent restent à préciser après identification du responsable."
+  "controller": "Responsable du traitement : Sylvain Braine, C/O Impact Hub Lausanne, Av. Bergières 10, 1004 Lausanne, Suisse, contact@construire-resilient.ch.",
+  "forms": "Les formulaires de contact et de contribution transmettent les données saisies à l'adresse contact@construire-resilient.ch via l'API fournie. Les finalités, destinataires, durées de conservation et mesures de sécurité doivent être confirmés avant activation. Aucun envoi réel n'a été testé à ce jour.",
+  "services": "Hébergement par Infomaniak Network SA (Genève, Suisse). Aucun outil de mesure d'audience ni de gestion du consentement n'est activé. Les journaux techniques éventuels sont conservés selon les paramètres de l'hébergeur.",
+  "rights": "Pour exercer vos droits (accès, rectification, suppression, opposition, portabilité), écrivez à contact@construire-resilient.ch. Une réponse sera apportée dans les délais prévus par la nLPD."
 }
