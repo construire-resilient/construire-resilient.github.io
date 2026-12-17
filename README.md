@@ -17,8 +17,10 @@ Ouvrir l'adresse locale affichée puis `/keystatic`. L'interface modifie des fic
 npm run check
 npm run build
 npm test
-npm run preview -- --host 127.0.0.1
+python3 -m http.server 4321 --bind 127.0.0.1 --directory dist
 ```
+
+La prévisualisation statique est disponible sur `http://127.0.0.1:4321/`. Le menu Réflexions mène à `/fondements/`, qui donne accès au dossier `/reflexions/pourquoi-construire-resilient/`. Le répertoire reste sur `/ressources/`.
 
 ## Contenus
 
@@ -39,3 +41,7 @@ Les formulaires sont désactivés tant que les URL publiques ne sont pas configu
 3. Comparer la copie de l'API au service réel, choisir et confirmer les destinataires, prévoir le routage si nécessaire, autoriser explicitement l'origine et le nouveau point d'entrée, et vérifier l'infrastructure en préproduction. Ne modifier ni secrets, ni DNS, ni service sans accord. Tester la réception uniquement après autorisation.
 4. Vérifier les accès, la sauvegarde, les erreurs, les limites anti-robots et les journaux, les contrastes et la navigation avec technologies d'assistance. Aucune conformité WCAG ou juridique n'est déclarée.
 5. Suivre `docs/shared-guidance/07-deployment.md`. La procédure de publication, le système d'hébergement, les secrets et le retour arrière réel restent à définir et tester. Aucun déploiement n'a été exécuté.
+
+## Licences
+
+Le code original est sous licence [Apache 2.0](LICENSE). Les contenus éditoriaux originaux sont sous licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr), sauf indication contraire. Les polices conservent leurs licences OFL. Les droits sur le symbole, les illustrations et les ressources tierces sont à vérifier avant réutilisation. Voir aussi les mentions légales du site.

@@ -103,13 +103,16 @@ h1,h2,h3,.brand,.eyebrow,.label{font-family:Montserrat,system-ui,sans-serif}.her
 .menu-toggle{display:none;align-items:center;justify-content:center;width:44px;height:44px;background:transparent;border:1px solid var(--line);border-radius:5px;color:var(--ink);cursor:pointer}.menu-toggle svg,.icon-action svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 #repertoire .facet-grid{margin-top:5px;max-width:none;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.results-bar{margin-top:16px}#repertoire .resources{margin-top:18px}
 .table-legend{display:flex;flex-wrap:wrap;gap:8px 20px;color:var(--sub);font-size:14px;margin:0 0 12px}.table-legend span{display:inline-flex;align-items:center;gap:6px}.table-legend svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.table-actions{min-width:110px;white-space:nowrap}.resource-table .icon-action{display:inline-flex;width:44px;height:44px;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:4px;text-decoration:none;vertical-align:middle;margin-right:4px}.resource-table .icon-action:hover{background:var(--pale)}
-@media(max-width:700px){
+@media(max-width:850px){
  .head{position:relative;display:grid;grid-template-columns:42px minmax(0,1fr) 44px;gap:10px;align-items:center;min-height:68px;padding:10px 0}
  .head .brand{grid-column:1;grid-row:1;width:42px;max-width:42px}.head .brand img{width:39px;height:41px}.head .brand .brand-name{display:none}
  .head .header-search{grid-column:2;grid-row:1;margin:0;width:100%;justify-self:stretch}.header-search input{padding:9px 9px;font-size:15px}.header-search button{width:40px;flex:none}
  .menu-toggle{display:flex;grid-column:3;grid-row:1}.head nav{display:none;position:absolute;top:100%;right:0;z-index:110;width:min(260px,100%);padding:8px 14px;background:var(--surface);border:1px solid var(--line);border-radius:5px;box-shadow:0 5px 14px #0002;overflow:visible}.header.menu-open nav{display:flex;flex-direction:column;align-items:stretch;gap:0}.head nav a{min-height:44px;display:flex;align-items:center}
- #repertoire .facet-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.multi fieldset{max-height:260px}.suggestions{max-height:260px}
+ .suggestions{max-height:260px}
  :where(section, #repertoire, #criteres, #proposer){scroll-margin-top:82px}
+}
+@media(max-width:700px){
+ #repertoire .facet-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.multi fieldset{max-height:260px}
 }
 
 

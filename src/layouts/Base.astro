@@ -1,11 +1,12 @@
 ---
 import '../styles/global.css';
+import '../styles/territories.css';
 import {parseContactUrl,parseContributionUrl} from '../lib/config/contact-url.mjs';
 const contactUrl=parseContactUrl(import.meta.env.PUBLIC_CONTACT_API_URL || '');
 const contributionUrl=parseContributionUrl(import.meta.env.PUBLIC_CONTRIBUTION_API_URL || '');
-interface Props {title:string; description:string; interactive?:boolean; legalNavigation?:boolean}
-const {title,description,interactive=false,legalNavigation=false}=Astro.props;
+interface Props {title:string; description:string; interactive?:boolean; headerNavigation?:boolean; theme?: "forest" | "slate"}
+const {title,description,interactive=false,headerNavigation=false,theme}=Astro.props;
 const canonical=new URL(Astro.url.pathname,Astro.site);
 const structured=JSON.stringify({'@context':'https://schema.org','@type':'WebSite',name:'Construire Résilient',url:Astro.site?.href,inLanguage:'fr-CH'}).replace(/</g,'\\u003c');
 ---
-<!doctype html><html lang="fr-CH"><head><meta charset="utf-8"/><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"/><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>{title}</title><meta name="description" content={description}/><meta name="robots" content="noindex, nofollow"/><link rel="canonical" href={canonical}/><meta property="og:type" content="website"/><meta property="og:locale" content="fr_CH"/><meta property="og:title" content={title}/><meta property="og:description" content={description}/><meta property="og:url" content={canonical}/><script type="application/ld+json" set:html={structured}/>{interactive && <script src="/assets/site.js" defer></script>}{legalNavigation && <script src="/assets/legal-navigation.js" defer></script>}</head><body data-contact-api-url={contactUrl} data-contribution-api-url={contributionUrl}><a class="skip-link" href="#contenu">Aller au contenu</a><slot /></body></html>
+<!doctype html><html lang="fr-CH"><head><meta charset="utf-8"/><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"/><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>{title}</title><meta name="description" content={description}/><meta name="robots" content="noindex, nofollow"/><link rel="canonical" href={canonical}/><meta property="og:type" content="website"/><meta property="og:locale" content="fr_CH"/><meta property="og:title" content={title}/><meta property="og:description" content={description}/><meta property="og:url" content={canonical}/><script type="application/ld+json" set:html={structured}/>{interactive && <script src="/assets/site.js" defer></script>}{headerNavigation && <script src="/assets/header-navigation.js" defer></script>}</head><body data-theme={theme} data-contact-api-url={contactUrl} data-contribution-api-url={contributionUrl}><a class="skip-link" href="#contenu">Aller au contenu</a><slot /></body></html>

@@ -9,3 +9,9 @@
 - La version de travail reste `noindex`, l'accès à Keystatic n'est possible qu'en développement ; aucune installation, publication ou modification de service distant n'est effectuée. Ces mesures ne sont pas un contrôle d'accès.
 
 - Retouches : modèles d’en-tête et de pied de page partagés avec les pages légales, liens externes ouverts dans un nouvel onglet, icône de tableau alignée, légende raccourcie et symbole provisoire adapté comme icône de site.
+
+## Variante territoriale
+
+- Base locale de la variante `feat/territoires` : `feat/laboratoire` au commit `5d10ca3e16887d9ac069a326aacd4d186b1bcee9`.
+- Référence éditoriale et visuelle : `construire-resilient-fondements.html`, révision 1 du 17 décembre 2026, SHA-256 `8aa92806cdbe693ffead5b1cdd98521c437ef8590c3d9b53e9233df7c5e2e09e`.
+- Adaptations locales : triptyque et démarche sur l’accueil, page Fondements et dossier bâti à des adresses distinctes, palette ardoise pour les réflexions, palette forêt pour le répertoire. Les sept repères et leurs sources sont dans `src/lib/content/territorial-indicators.ts`.

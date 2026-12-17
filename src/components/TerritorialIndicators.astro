@@ -1,0 +1,27 @@
+---
+import { territorialIndicators } from '../lib/content/territorial-indicators';
+---
+<section id="indicateurs">
+  <h2>Quelques repères territoriaux</h2>
+  <p>Cette première sélection illustre les questions à approfondir, de la Suisse au canton de Vaud. Elle ne constitue ni un observatoire, ni un classement, ni un indice composite de résilience.</p>
+  <div class="indicator-list">
+    {territorialIndicators.map(({ field, topic, readings, limit }) => (
+      <div class="indicator">
+        <div class="indicator-head">
+          <h3>{field}</h3>
+          <p>{topic}</p>
+        </div>
+        <ul class:list={['indicator-values', { single: readings.length === 1 }]}>
+          {readings.map(({ scope, status, value, meaning, source, url }) => (
+            <li>
+              <p><strong>{scope}</strong><br />{status}</p>
+              <p class="indicator-value">{value}</p>
+              <p>{meaning} <a href={url} target="_blank" rel="noopener noreferrer">{source}</a></p>
+            </li>
+          ))}
+        </ul>
+        <p class="indicator-reading">{limit}</p>
+      </div>
+    ))}
+  </div>
+</section>
