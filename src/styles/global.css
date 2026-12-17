@@ -6,11 +6,19 @@
 @font-face{font-family:'Source Sans 3';src:url(/assets/fonts/Source-Sans-3-1.ttf) format('truetype');font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:'Source Sans 3';src:url(/assets/fonts/Source-Sans-3-2.ttf) format('truetype');font-weight:700;font-style:normal;font-display:swap}
 
-:root{--bg:#f8f5ef;--ink:#392b24;--sub:#625046;--accent:#86442a;--line:#c5b5a1;--pale:#eee2d4;--surface:#fffdf9;--navy:#654433;--on:#fffaf3;--navy-sub:#f4e9df;--focus:#b75f32}
+/* Nuances terreuses partagées par les surfaces du site. */
+:root {
+  --terre-roche-profonde: #251c18;
+  --terre-creme: #fffaf3;
+  --terre-sable-clair: #eadbd0;
+  --terre-cuivre-clair: #efba92;
+}
+
+:root{--bg:#f8f5ef;--ink:#392b24;--sub:#625046;--accent:#86442a;--line:#c5b5a1;--pale:#eee2d4;--surface:#fffdf9;--navy:#654433;--on:var(--terre-creme);--navy-sub:#f4e9df;--focus:#b75f32}
 body{font-family:'Source Sans 3',system-ui,sans-serif;font-size:17px;line-height:1.6}
 h1,h2,h3,.brand,.eyebrow,.label{font-family:Montserrat,system-ui,sans-serif}.hero h1 em{font-family:Montserrat,system-ui,sans-serif;color:#9a492c;font-style:normal;font-weight:700}.brand{display:flex;align-items:center;gap:10px;max-width:none;font-size:17px;line-height:1.12;letter-spacing:-.035em;color:var(--ink)}.brand img{width:42px;height:44px;object-fit:contain;flex:none}.brand .brand-name{color:var(--ink);max-width:120px}.foot .brand{font-size:16px}.foot .brand img{width:34px;height:36px}.head{min-height:86px}.hero-image{background:#e8ddd0}.filter{border-color:#ddc6b2;color:#fffaf3}.filter:hover{background:#815944}.filter[aria-pressed=true]{background:#f8f0e5;color:#392b24;border-color:#f8f0e5}.directory .label,.agenda .label{color:#f0d4b9}.card{border-color:#cfb6a4}.card .tag{color:#f1dac7}.card p,.directory-note{color:#f6ece2}.count{color:#fff6ec}.button.primary{background:#f8f0e5;border-color:#f8f0e5;color:#392b24}.button:hover{filter:brightness(.95)}.badge{border-color:#e0c7b5;color:#fff8f0}.agenda p{color:#f5ebe0}.searchrow input{background:#fffefa;color:#392b24;border-color:#e1cebb}.form .button{background:#654433;border-color:#654433;color:#fff}.draft .button{color:var(--ink)}
 @media(max-width:700px){.brand{font-size:17px}.brand img{width:39px;height:41px}.head{padding:14px 0 7px}.foot .brand{display:flex}.hero h1{font-size:clamp(38px,9vw,52px)}}
-@media(prefers-color-scheme:dark){:root{--bg:#251c18;--ink:#fff6ed;--sub:#eadbd0;--accent:#efba92;--line:#9a8271;--pale:#392a22;--surface:#38281f;--navy:#463024}.hero h1 em{color:#efba92}.form .button{background:#f0d7c2;border-color:#f0d7c2;color:#34231b}}
+@media(prefers-color-scheme:dark){:root{--bg:var(--terre-roche-profonde);--ink:#fff6ed;--sub:var(--terre-sable-clair);--accent:var(--terre-cuivre-clair);--line:#9a8271;--pale:#392a22;--surface:#38281f;--navy:#463024}.hero h1 em{color:#efba92}.form .button{background:#f0d7c2;border-color:#f0d7c2;color:#34231b}}
 
 /* Variante forêt : ajout du vert sapin à la palette terre de la planche. */
 :root{--foret:#234d3f;--foret-clair:#e8eee5;--foret-accent:#345a48}
