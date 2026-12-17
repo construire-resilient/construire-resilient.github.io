@@ -85,7 +85,7 @@ body :where(a, button, input, select, textarea, summary) { scroll-margin-block: 
 .hero h1 { font-size: clamp(38px, 4.7vw, 64px); }
 .hero-image { height: clamp(235px, 28vw, 360px); }
 
-.fields { padding: 54px 0 72px; }
+.fields { padding: 64px 0 72px; background: var(--pale); }
 .fields h2 { margin-bottom: 12px; }
 .fields-intro { max-width: 720px; margin-bottom: 28px; color: var(--sub); font-size: 18px; }
 
@@ -93,25 +93,34 @@ body :where(a, button, input, select, textarea, summary) { scroll-margin-block: 
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
-.field-grid { gap: 18px; }
-.field, .shared-ground, .capital-grid > div, .indicator, .dossier-tile {
+.field-grid { gap: clamp(28px, 4vw, 56px); }
+
+.field h3 {
+  margin-bottom: 8px;
+  font-size: clamp(26px, 2.6vw, 34px);
+  line-height: 1.2;
+}
+.field-subtitle { margin-bottom: 12px; font-weight: 700; line-height: 1.4; }
+.field p:not(.field-subtitle), .shared-ground p, .method-steps p { color: var(--sub); }
+.field ul { margin: 14px 0 0; padding-inline-start: 1.1em; list-style: disc; font-size: 15px; }
+.field li + li { margin-top: 4px; }
+.field .text-link {
+  margin-top: 8px;
+  font-size: 15px;
+  text-decoration: underline;
+  text-underline-offset: .16em;
+}
+.field .text-link, .vision-more { color: var(--accent); }
+
+.shared-ground { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--line); }
+.shared-ground h3, .method-steps h3 { margin-bottom: 5px; font-size: 18px; }
+
+.capital-grid > div, .indicator, .dossier-tile {
   padding: 22px;
   border: 1px solid var(--line);
   border-radius: 6px;
   background: var(--surface);
 }
-.field { display: flex; flex-direction: column; border-top: 4px solid var(--accent); }
-.field h3 { margin-bottom: 12px; font-size: clamp(24px, 2.6vw, 31px); }
-.field-kicker { font-size: 14px; font-weight: 700; }
-.field p, .shared-ground p, .method-steps p { color: var(--sub); }
-.field ul { margin: 20px 0; border-top: 1px solid var(--line); }
-.field li { padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
-.field .text-link, .field-status { margin-top: auto; font-size: 15px; }
-.field .text-link, .vision-more { color: var(--accent); }
-.field-status { display: flex; align-items: center; min-height: 44px; }
-
-.shared-ground { margin-top: 18px; background: var(--pale); }
-.shared-ground h3, .method-steps h3 { margin-bottom: 5px; font-size: 18px; }
 .vision-more { margin-top: 28px; }
 
 .method { padding: 80px 0; background: var(--pale); }
