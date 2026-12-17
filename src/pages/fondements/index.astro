@@ -1,6 +1,7 @@
 ---
 import Reflection from '../../layouts/Reflection.astro';
 import TerritorialIndicators from '../../components/TerritorialIndicators.astro';
+import { territorialIndicators } from '../../lib/content/territorial-indicators';
 
 const sections = [
   { id: 'cadre', label: 'Notre grille de lecture' },
@@ -61,20 +62,16 @@ const sections = [
     </div>
     <details class="source-details">
       <summary>Sources statistiques et périmètres</summary>
-      <p>Chaque repère précise sa source, son unité, sa période et son périmètre. L’OFS signale certaines estimations dans ses statistiques officielles. L’Institut Quantitas de la HES-SO produit l’estimation du PIB romand.</p>
+      <p>Chaque indicateur précise son unité, sa période et son périmètre. L’OFS signale certaines estimations dans ses statistiques officielles. L’Institut Quantitas de la HES-SO estime le PIB romand sur six cantons entiers, y compris leurs parties non francophones. <a href="https://www.bcn.ch/sites/default/files/etudes/PIB-romand-2026-etude.pdf#page=27" target="_blank" rel="noopener noreferrer">Méthodologie du PIB romand (PDF)</a>.</p>
       <dl class="data-sources">
-        <div>
-          <dt>Suisse</dt>
-          <dd><a href="https://www.are.admin.ch/fr/indicateurs-du-developpement-durable" target="_blank" rel="noopener noreferrer">MONET 2030</a> et statistique publique de la Confédération.</dd>
-        </div>
-        <div>
-          <dt>Suisse romande</dt>
-          <dd><a href="https://www.bcn.ch/sites/default/files/etudes/PIB-romand-2026-etude.pdf#page=27" target="_blank" rel="noopener noreferrer">Rapport sur le PIB romand 2026, méthodologie (PDF)</a>. Les estimations portent sur six cantons entiers, y compris leurs parties non francophones.</dd>
-        </div>
-        <div>
-          <dt>Cantons et villes</dt>
-          <dd><a href="https://www.are.admin.ch/fr/cercleindicateurs-f" target="_blank" rel="noopener noreferrer">Cercle Indicateurs</a> et <a href="https://www.vd.ch/etat-droit-finances/statistique/publications/annuaire-statistique" target="_blank" rel="noopener noreferrer">Annuaire statistique Vaud</a>.</dd>
-        </div>
+        {territorialIndicators.map(({ field, readings }) => (
+          <div>
+            <dt>{field}</dt>
+            {readings.map(({ source, url }) => (
+              <dd><a href={url} target="_blank" rel="noopener noreferrer">{source}</a></dd>
+            ))}
+          </div>
+        ))}
       </dl>
     </details>
   </section>
