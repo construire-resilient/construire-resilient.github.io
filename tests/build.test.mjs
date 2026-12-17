@@ -41,6 +41,27 @@ test('reflections and the building dossier have direct routes, section links and
       assert.ok(html.includes('id="' + id + '"'), id);
     }
   }
-  assert.equal([...foundations.matchAll(/class="indicator-value"/g)].length, 7);
   assert.match(foundations, /<details class="source-details">\s*<summary>Sources statistiques et périmètres<\/summary>/);
+});
+
+test('the foundations present two sourced indicators in each of the four blocks', async () => {
+  const html = await readFile('dist/fondements/index.html', 'utf8');
+  const section = html.match(/<section id="indicateurs">(.*?)<\/section>/s)?.[1];
+  assert.ok(section);
+  assert.match(section, /<h2>Des enjeux interdépendants<\/h2>/);
+  const blocks = [...section.matchAll(/<ul class="indicator-values" role="list">(.*?)<\/ul>\s*<p class="indicator-reading">/gs)];
+  assert.equal(blocks.length, 4);
+  const expected = [
+    ['52 %', '2,17 millions de m³'],
+    ['215,3 Mrd CHF', '48,5 Mt'],
+    ['12,6 à 23,8 CHF/m²', '≈ 2 km / &gt; 8 km'],
+    ['42 %', '395 km²'],
+  ];
+  blocks.forEach(([, block], index) => {
+    const values = [...block.matchAll(/class="indicator-value">([^<]+)/g)].map(([, value]) => value);
+    assert.deepEqual(values, expected[index]);
+    assert.equal([...block.matchAll(/class="indicator-source"><a href="https:\/\//g)].length, 2);
+  });
+  assert.match(blocks[1][1], /Estimation officielle de l’OFS/);
+  assert.match(section, /Socle transversal aux trois champs/);
 });

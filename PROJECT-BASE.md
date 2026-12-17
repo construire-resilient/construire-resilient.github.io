@@ -14,4 +14,4 @@
 
 - Base locale de la variante `feat/territoires` : `feat/laboratoire` au commit `5d10ca3e16887d9ac069a326aacd4d186b1bcee9`.
 - Référence éditoriale et visuelle : `construire-resilient-fondements.html`, révision 1 du 17 décembre 2026, SHA-256 `8aa92806cdbe693ffead5b1cdd98521c437ef8590c3d9b53e9233df7c5e2e09e`.
-- Adaptations locales : triptyque et démarche sur l’accueil, page Fondements et dossier bâti à des adresses distinctes, palette ardoise pour les réflexions, palette forêt pour le répertoire. Les sept repères et leurs sources sont dans `src/lib/content/territorial-indicators.ts`.
+- Adaptations locales : triptyque et démarche sur l’accueil, page Fondements et dossier bâti à des adresses distinctes, palette ardoise pour les réflexions, palette forêt pour le répertoire. Les huit indicateurs territoriaux et leurs sources sont dans `src/lib/content/territorial-indicators.ts`.

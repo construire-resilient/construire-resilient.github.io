@@ -1,86 +1,115 @@
-export const territorialIndicators = [
+type Reading = {
+  scope: string;
+  status: string;
+  value: string;
+  meaning: string;
+  breakdown?: readonly string[];
+  source: string;
+  url: string;
+};
+
+type IndicatorGroup = {
+  field: string;
+  context?: string;
+  readings: readonly [Reading, Reading];
+  discussion: string;
+};
+
+const fourCantons = 'Vaud, Genève, Fribourg et Neuchâtel';
+
+export const territorialIndicators: readonly IndicatorGroup[] = [
   {
     field: 'Construire',
-    topic: 'Logement et patrimoine',
     readings: [
       {
-        scope: 'Suisse · 2026',
+        scope: fourCantons + ' · 2013–2020',
         status: 'Statistique officielle',
-        value: '0,93 %',
-        meaning: 'de logements vacants au 1er juin, sur l’ensemble du parc.',
-        source: 'OFS',
-        url: 'https://www.bfs.admin.ch/fr/newnsb/kgvqAd91MYZr',
-      },
-      {
-        scope: 'Vaud · 2026',
-        status: 'Résultat provisoire',
-        value: '0,87 %',
-        meaning: 'de logements vacants au 1er juin, calculés sur le parc au 31 décembre 2024.',
-        source: 'Statistique Vaud',
-        url: 'https://dam-api.bfs.admin.ch/hub/api/dam/assets/36752239/master#page=1',
-      },
-    ],
-    limit: 'Le taux renseigne sur la disponibilité des logements et invite à examiner l’adaptation du parc à la demande. Il ne mesure pas à lui seul l’accessibilité financière. Les deux publications utilisent des parcs de référence qui peuvent différer.',
-  },
-  {
-    field: 'Produire',
-    topic: 'Activité et emplois',
-    readings: [
-      {
-        scope: 'Suisse romande · 2025',
-        status: 'Estimation',
-        value: '+2,2 %',
-        meaning: 'de croissance du PIB réel des six cantons romands, estimation publiée en octobre 2026.',
-        source: 'Quantitas / HES-SO',
-        url: 'https://www.bcn.ch/sites/default/files/etudes/PIB-romand-2026-etude.pdf#page=2',
+        value: '52 %',
+        meaning: 'des nouvelles aires d’habitation ont été créées sur des surfaces déjà affectées à l’habitat ou aux infrastructures.',
+        source: 'OFS — Statistique de la superficie, 2024, p. 2 (PDF)',
+        url: 'https://dam-api.bfs.admin.ch/hub/api/dam/assets/32267640/master#page=2',
       },
       {
         scope: 'Vaud · 2024',
-        status: 'Résultat officiel provisoire',
-        value: '398 100',
-        meaning: 'emplois en équivalents plein temps environ, selon la statistique structurelle des entreprises (STATENT).',
-        source: 'Statistique Vaud / OFS',
-        url: 'https://www.vd.ch/etat-droit-finances/statistique/statistiques-par-domaine/06-industrie-et-services/entreprises-et-emplois',
+        status: 'Données cantonales',
+        value: '2,17 millions de m³',
+        meaning: 'de granulats produits et importés pour la construction dans le canton de Vaud.',
+        breakdown: [
+          '54 % de granulats naturels indigènes',
+          '21 % de granulats recyclés',
+          '25 % de granulats importés',
+        ],
+        source: 'DGE Vaud — Carrières, gravières et déchets minéraux, rapport 2024, fig. 1 (PDF)',
+        url: 'https://www.vd.ch/fileadmin/user_upload/themes/environnement/dechets/fichiers_pdf/Rapport_2024.pdf#page=2',
       },
     ],
-    limit: 'La croissance du PIB et le volume d’emploi décrivent des réalités différentes. La diversification des branches, la productivité, les compétences et la dépendance aux filières restent à examiner.',
+    discussion: 'Valorisation du patrimoine, utilisation du foncier, circularité et filières de matériaux.',
+  },
+  {
+    field: 'Produire',
+    readings: [
+      {
+        scope: 'Suisse romande · 2025',
+        status: 'Estimation de l’Institut Quantitas de la HES-SO',
+        value: '215,3 Mrd CHF',
+        meaning: 'de PIB nominal pour les cantons de Vaud, Genève, Fribourg, Neuchâtel, Valais et Jura, pris dans leur intégralité.',
+        source: 'Rapport sur le PIB romand 2026, p. 4 (PDF)',
+        url: 'https://www.bcn.ch/sites/default/files/etudes/PIB-romand-2026-etude.pdf#page=4',
+      },
+      {
+        scope: 'Suisse · 2025',
+        status: 'Estimation officielle de l’OFS',
+        value: '48,5 Mt',
+        meaning: 'de matières et de produits importés en Suisse, toutes catégories confondues, selon la masse effectivement importée.',
+        source: 'OFS — Comptabilité environnementale, tableau des flux de matières en Suisse',
+        url: 'https://statistik.admin.ch/fr/asset/36682071',
+      },
+    ],
+    discussion: 'Création de valeur, capacités productives et résilience des chaînes d’approvisionnement.',
   },
   {
     field: 'Vivre',
-    topic: 'Mobilité et proximité',
     readings: [
       {
-        scope: 'Suisse · 2021',
-        status: 'Enquête officielle',
-        value: '30,0 km',
-        meaning: 'par jour en Suisse pour une personne résidant dans le pays, en moyenne.',
-        source: 'OFS / ARE',
-        url: 'https://www.swissstats.bfs.admin.ch/data/webviewer/appId/ch.admin.bfs.swissstat/article/issue23118412100-06/package',
+        scope: 'Vaud · 2024',
+        status: 'Statistique officielle',
+        value: '12,6 à 23,8 CHF/m²',
+        meaning: 'de loyer mensuel net moyen par mètre carré dans les régions de Sainte-Croix (12,6) et de Coppet (23,8). Le calcul est pondéré par la surface des logements.',
+        source: 'Statistique Vaud — Loyers vaudois, Numerus 8/2026, p. 3 (PDF)',
+        url: 'https://www.vd.ch/fileadmin/user_upload/organisation/dfin/statvd/Publications/Numerus/Numerus-08-2026_Loyers.pdf#page=3',
       },
       {
-        scope: 'Vaud · 2021',
-        status: 'Enquête officielle',
-        value: '32,1 km',
-        meaning: 'par jour en Suisse pour une personne résidant dans le canton, en moyenne.',
-        source: 'Statistique Vaud / OFS / ARE',
-        url: 'https://www.vd.ch/etat-droit-finances/statistique/statistiques-par-domaine/11-mobilite-et-transports/mobilite',
+        scope: 'Suisse · 2021',
+        status: 'Statistique officielle',
+        value: '≈ 2 km / > 8 km',
+        meaning: 'Par le réseau routier, l’établissement du degré secondaire II le plus proche se situe en moyenne à près de 2 km en milieu urbain et à plus de 8 km en milieu rural.',
+        source: 'OFS — Services à la population en 2021, publication 2024',
+        url: 'https://statistik.admin.ch/fr/news/2024-0522',
       },
     ],
-    limit: 'Les deux chiffres proviennent du même microrecensement, réalisé pendant la pandémie. Les distances invitent à examiner le temps et le coût d’accès aux activités et services.',
+    discussion: 'Accessibilité économique, proximité des services, formation et qualité de vie.',
   },
   {
     field: 'Ressources naturelles et écosystèmes',
-    topic: 'Le socle commun',
+    context: 'Socle transversal aux trois champs',
     readings: [
       {
-        scope: 'Suisse · rapport 2025',
-        status: 'Inventaire forestier',
-        value: '32 %',
-        meaning: 'du territoire national couvert de forêt, selon le Rapport forestier 2025.',
-        source: 'OFEV / WSL',
-        url: 'https://www.bafu.admin.ch/dam/fr/sd-web/VL0obw1MJTg3/waldbericht_2025.pdf#page=30',
+        scope: 'Vaud · 2024',
+        status: 'Indicateur cantonal',
+        value: '42 %',
+        meaning: 'Rapport entre la production électrique locale et la consommation annuelle d’électricité du canton de Vaud.',
+        source: 'Direction de l’énergie, Vaud — Taux de couverture électrique (PDF)',
+        url: 'https://www.vd.ch/fileadmin/user_upload/themes/environnement/energie/fichiers_pdf/IND_08.04.02.01_Ratio_Electrique.pdf#page=1',
+      },
+      {
+        scope: fourCantons + ' · 2020',
+        status: 'Statistique officielle',
+        value: '395 km²',
+        meaning: 'de surfaces imperméabilisées dans les quatre cantons.',
+        source: 'OFS — Statistique de la superficie, 2024, tableau T2 (PDF)',
+        url: 'https://dam-api.bfs.admin.ch/hub/api/dam/assets/32267640/master#page=4',
       },
     ],
-    limit: 'La surface forestière offre un point de départ pour étudier les usages du bois, la protection face aux aléas, les habitats et les espaces de détente. L’état des écosystèmes demande d’autres mesures.',
+    discussion: 'Autonomie énergétique, préservation des sols et du capital naturel.',
   },
 ];

@@ -115,7 +115,7 @@ body :where(a, button, input, select, textarea, summary) { scroll-margin-block: 
 .shared-ground { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--line); }
 .shared-ground h3, .method-steps h3 { margin-bottom: 5px; font-size: 18px; }
 
-.capital-grid > div, .indicator, .dossier-tile {
+.capital-grid > div, .dossier-tile {
   padding: 22px;
   border: 1px solid var(--line);
   border-radius: 6px;
@@ -190,20 +190,22 @@ body :where(a, button, input, select, textarea, summary) { scroll-margin-block: 
 .capital-grid p, .foundation-model div p { margin: 0; font-size: 15px; }
 .reflection .source-line, .facts a { font-size: 15px; }
 
-.indicator-list { display: grid; gap: 16px; margin-top: 24px; }
-.indicator-head h3 { font-size: 20px; }
-.indicator-values { margin-bottom: 14px; }
-.indicator-values.single { grid-template-columns: minmax(0, 1fr); }
-.indicator-values > li, .indicator-reading {
-  padding-top: 12px;
-  border-top: 1px solid var(--line);
-}
+.indicator-list { margin-top: 28px; }
+.indicator { padding-block: 24px; border-top: 1px solid var(--line); }
+.indicator h3 { margin-bottom: 12px; font-size: 20px; }
+.reflection .indicator-context { margin-top: -6px; font-size: 15px; }
+.indicator-ground { background: var(--pale); padding-inline: 16px; }
+.indicator-values { gap: clamp(18px, 3vw, 32px); margin-bottom: 14px; }
+.indicator-breakdown { margin-top: 6px; padding-inline-start: 1.25em; list-style: disc; color: var(--sub); font-size: 15px; }
+.reflection .indicator-source { margin-top: 10px; font-size: 15px; }
 .reflection .indicator-value {
   margin-bottom: 5px;
   color: var(--ink);
   font: 700 clamp(24px, 3.2vw, 36px)/1.2 Montserrat, system-ui, sans-serif;
 }
+.indicator-values .indicator-value { text-wrap: balance; }
 .indicator-values p, .reflection .indicator-reading { margin-bottom: 4px; font-size: 15px; }
+.reflection .indicator-reading strong { color: var(--ink); }
 
 .source-details {
   margin-top: 24px;
@@ -236,5 +238,4 @@ body :where(a, button, input, select, textarea, summary) { scroll-margin-block: 
 @media (max-width: 560px) {
   .model-fields, .capital-grid, .indicator-values { grid-template-columns: minmax(0, 1fr); }
   .model-fields > div + div { border-top: 1px solid var(--line); border-left: none; }
-  .indicator { padding: 16px; }
 }
