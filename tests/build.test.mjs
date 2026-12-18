@@ -58,6 +58,84 @@ test('the homepage gives the vision and the method an editorial composition', as
   assert.match(method, /href="\/ressources\/">Explorer les ressources/);
 });
 
+test('the three exploration fields carry the retained themes, in equal standing, above the preserved common base', async () => {
+  const html = await readFile('dist/index.html', 'utf8');
+  const section = html.match(/<section class="fields" id="champs"[^>]*>(.*?)<\/section>/s)?.[1];
+  assert.ok(section);
+  const fields = [...section.matchAll(/<article class="field">\s*<h3>([^<]+)<\/h3>\s*<p class="field-subtitle">([^<]+)<\/p>[\s\S]*?<ul>(.*?)<\/ul>/g)]
+    .map(([, name, scope, list]) => ({ name, scope, topics: [...list.matchAll(/<li>([^<]+)<\/li>/g)].map(([, t]) => t) }));
+  assert.deepEqual(fields.map((f) => f.name), ['Construire', 'Produire', 'Vivre']);
+  assert.deepEqual(fields.map((f) => f.topics), [
+    ['Sobriété et réemploi', 'Énergie et infrastructures', 'Architecture et urbanisme'],
+    ['Économie productive et compétences', 'Filières, industrie et agriculture', 'Énergie, alimentation et circularité'],
+    ['Usages, mobilité et proximité', 'Formation et cohésion sociale', 'Gouvernance et adaptation collective'],
+  ]);
+  for (const topic of ['Sobriété, efficacité et réemploi', 'Patrimoine, rénovation et aménagement', 'Entreprises et services']) {
+    assert.ok(!section.includes(topic), topic);
+  }
+  assert.deepEqual(fields.map((f) => f.scope), [
+    'Le cadre bâti et les infrastructures',
+    'L’économie productive et les ressources',
+    'La société et la qualité de vie',
+  ]);
+  // Un seul champ porte un dossier : aucun champ n’est présenté comme le champ principal.
+  assert.equal([...section.matchAll(/href="\/reflexions\/pourquoi-construire-resilient\/"/g)].length, 1);
+  assert.ok(!/premier champ|champ principal|champ pilote/i.test(section));
+  const base = section.match(/<div class="shared-ground">(.*?)<\/div>/s)?.[1];
+  assert.ok(base);
+  assert.match(base, /<h3>Ressources naturelles et écosystèmes<\/h3>/);
+  assert.match(base, /Les sols, l’eau, les forêts, la biodiversité et le climat constituent le socle commun aux trois champs\. Les préserver, c’est maintenir les conditions de la prospérité future\./);
+});
+
+test('the vision states the broader third principle without losing the two others', async () => {
+  const html = await readFile('dist/index.html', 'utf8');
+  const vision = html.match(/<section class="manifest" id="vision">(.*?)<\/section>/s)?.[1];
+  assert.ok(vision);
+  assert.match(vision, /<p><strong>Partir du territoire<\/strong> Mobiliser les savoir-faire locaux et diversifier les possibilités d’approvisionnement\.<\/p>/);
+  assert.match(vision, /<p><strong>Préserver les ressources<\/strong> Maîtriser les besoins, faire durer les biens et favoriser le réemploi\.<\/p>/);
+  assert.match(vision, /<p><strong>Cultiver les liens<\/strong> Partager les connaissances et renforcer la coopération entre les métiers et les communautés\.<\/p>/);
+  assert.doesNotMatch(vision, /Préserver la matière/);
+});
+
+test('the homepage resources section carries the directory introduction and its neutral wording', async () => {
+  const html = await readFile('dist/index.html', 'utf8');
+  const section = html.match(/<section class="directory preview" id="decouvrir">(.*?)<\/section>/s)?.[1];
+  assert.ok(section);
+  assert.match(section, /<h2>Des ressources pour aller plus loin\.<\/h2>/);
+  assert.match(section, /<p>Une sélection de connaissances, d’outils et d’initiatives pour éclairer les décisions, nourrir les réflexions et accompagner les expérimentations en faveur de la résilience des territoires\.<\/p>/);
+  assert.doesNotMatch(section, /première sélection|s’élargira progressivement|consacrés au cadre bâti/);
+  assert.match(section, /Un référencement ne signifie pas un partenariat ni une recommandation exclusive\./);
+  assert.equal([...section.matchAll(/<article class="card"/g)].length, 3, 'trois ressources mises en avant');
+  const directory = await readFile('dist/ressources/index.html', 'utf8');
+  const intro = directory.match(/<div class="dir-intro">[\s\S]*?<p>([^<]+)<\/p>/)?.[1];
+  assert.equal(intro, 'Une sélection de connaissances, d’outils et d’initiatives pour éclairer les décisions, nourrir les réflexions et accompagner les expérimentations en faveur de la résilience des territoires.');
+});
+
+test('the about section keeps its title and first paragraph and states the collective ambition without implying a team', async () => {
+  const html = await readFile('dist/index.html', 'utf8');
+  const section = html.match(/<section class="about" id="apropos">(.*?)<\/section>/s)?.[1];
+  assert.ok(section);
+  assert.match(section, /<h2>Un projet qui se construit ensemble\.<\/h2>/);
+  assert.match(section, /<p>Construire Résilient est une initiative qui vise à ouvrir un espace de réflexion, d’expérimentation et de partage pour les personnes qui contribuent à la résilience des territoires\.<\/p>/);
+  assert.match(section, /<p>La démarche a vocation à réunir des contributions issues de différents horizons et à faire émerger des réflexions, des publications et des expérimentations communes\.<\/p>/);
+  assert.doesNotMatch(section, /démarre par le cadre bâti|gouvernance partagée|s’ouvrir progressivement à des contributeurs/);
+});
+
+test('the landing page metadata and sharing tags carry no construction-only positioning', async () => {
+  const html = await readFile('dist/index.html', 'utf8');
+  const head = html.slice(0, html.indexOf('</head>'));
+  assert.match(head, /<title>Construire Résilient \| Prospérité et résilience des territoires<\/title>/);
+  assert.match(head, /<meta name="description" content="Un laboratoire d’idées et d’expérimentation pour des territoires prospères et résilients en Suisse romande\.">/);
+  assert.match(head, /<meta property="og:title" content="Construire Résilient \| Prospérité et résilience des territoires">/);
+  assert.match(head, /<meta property="og:description" content="Un laboratoire d’idées et d’expérimentation pour des territoires prospères et résilients en Suisse romande\.">/);
+  assert.match(head, /<meta property="og:locale" content="fr_CH">/);
+  assert.match(head, /"@type":"WebSite","name":"Construire Résilient"/);
+  assert.doesNotMatch(head, /bâti|construction durable|génie civil/i);
+  for (const wording of ['primaire', 'première sélection', 'démarre par le cadre bâti', 'Préserver la matière']) {
+    assert.ok(!html.includes(wording), wording);
+  }
+});
+
 test('reflections and the building dossier have direct routes, section links and closed statistical sources', async () => {
   const foundations = await readFile('dist/fondements/index.html', 'utf8');
   const dossier = await readFile('dist/reflexions/pourquoi-construire-resilient/index.html', 'utf8');
