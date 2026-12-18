@@ -65,6 +65,81 @@ test('reflections and the building dossier have direct routes, section links and
   assert.match(foundations, /<details class="source-details">\s*<summary>Sources statistiques et périmètres<\/summary>/);
 });
 
+test('the building dossier states its context figures and their sources', async () => {
+  const dossier = await readFile('dist/reflexions/pourquoi-construire-resilient/index.html', 'utf8');
+  const body = dossier.match(/<article>(.*)<\/article>/s)?.[1];
+  assert.ok(body);
+  assert.match(dossier, /<h1>Pourquoi construire résilient \?<\/h1>/);
+  assert.match(dossier, /class="reflection-lead">Préserver la valeur du cadre bâti et renforcer la résilience des territoires\./);
+  assert.match(body, /Ce dossier relève du champ <strong>Construire<\/strong>, consacré au cadre bâti et aux infrastructures\./);
+  assert.match(body, /ce dossier n’épuise donc pas son périmètre\./);
+  assert.match(body, /Les décisions prises en matière de construction, de transformation et d’exploitation du patrimoine engagent des ressources, des capitaux et des coûts pour plusieurs décennies\./);
+  const figures = [...body.matchAll(/<li><p class="context-value">([^<]+)<\/p><p class="context-meaning">([^<]+)<\/p><p class="context-scope">([^<]+)<\/p><p class="context-status">([^<]+)<\/p><p class="context-source"><a href="(https:\/\/[^"]+)"[^>]*>([^<]+)<\/a>/g)];
+  assert.equal(figures.length, 3);
+  assert.deepEqual(figures.map((m) => m[1]), ['≈ 40 %', '16–18 Mt', '21 %']);
+  assert.deepEqual(figures.map((m) => m[6]), ['OFEN — Bâtiments', 'OFEV — Économie circulaire', 'DGE Vaud — Rapport 2024']);
+  assert.deepEqual(figures.map((m) => m[4]), ['Ordre de grandeur', 'Ordre de grandeur', 'Donnée cantonale']);
+  for (const [, , , , , url] of figures) assert.match(url, /^https:\/\//);
+});
+
+test('the building dossier carries the five editorial axes and the granulats distribution', async () => {
+  const dossier = await readFile('dist/reflexions/pourquoi-construire-resilient/index.html', 'utf8');
+  const body = dossier.match(/<article>(.*)<\/article>/s)?.[1];
+  const headings = [...body.matchAll(/<h2>([^<]+)<\/h2>/g)].map((m) => m[1]);
+  for (const expected of [
+    'Interroger le besoin avant d’investir',
+    'Concevoir et exploiter dans la durée',
+    'Préserver la valeur des matériaux',
+    'Renforcer les filières et les capacités territoriales',
+    'Coopérer au-delà des intérêts individuels',
+    'Au-delà du cadre bâti',
+    'Perspectives de travail',
+  ]) assert.ok(headings.includes(expected), expected);
+
+  // Cinq axes en lignes éditoriales, sans numérotation ni cartes.
+  const axes = [...body.matchAll(/<ul class="editorial-rows" role="list">(.*?)<\/ul>/gs)][0][1];
+  assert.deepEqual([...axes.matchAll(/<h3>([^<]+)<\/h3>/g)].map((m) => m[1]), [
+    'Coûts du cycle de vie', 'Sobriété et efficacité énergétique', 'Ressources renouvelables',
+    'Maintenabilité et réparabilité', 'Adaptabilité des usages',
+  ]);
+  assert.doesNotMatch(axes, /<(?:ol|li value)/);
+  assert.doesNotMatch(body, /class="(?:card|dossier-tile|capital-grid)/);
+
+  // Figure : barre en trois segments, légende et volumes, source auprès du chiffre.
+  const figure = body.match(/<figure class="distribution">(.*?)<\/figure>/s)?.[1];
+  assert.ok(figure);
+  assert.match(figure, /<figcaption><span class="distribution-title">Approvisionnement en granulats dans le canton de Vaud en 2024<\/span><span class="distribution-total">Volume total : <strong>2,168 millions de m³<\/strong><\/span><\/figcaption>/);
+  const bar = figure.match(/<div class="distribution-bar" role="img" aria-label="([^"]+)">(.*?)<\/div>/s);
+  assert.ok(bar);
+  assert.match(bar[1], /54 % de granulats naturels indigènes, 21 % de granulats recyclés, 25 % de granulats importés/);
+  assert.deepEqual([...bar[2].matchAll(/style="--share:(\d+)"/g)].map((m) => m[1]), ['54', '21', '25']);
+  const key = [...figure.matchAll(/<li><span class="key-swatch tone-(\w+)"[^>]*><\/span><span class="key-share">([^<]+)<\/span><span class="key-label">([^<]+)<\/span><span class="key-volume">([^<]+)<\/span><\/li>/g)];
+  assert.deepEqual(key.map((m) => [m[2], m[3], m[4]]), [
+    ['54 %', 'Granulats naturels indigènes', '1 175 000 m³'],
+    ['21 %', 'Granulats recyclés', '460 300 m³'],
+    ['25 %', 'Granulats importés', '533 000 m³'],
+  ]);
+  assert.match(figure, /DGE Vaud — Carrières, gravières, décharges et recyclage des déchets minéraux, rapport 2024, publié en décembre 2025/);
+  assert.match(body, /href="https:\/\/doi\.org\/10\.1787\/94e3a8ea-en"/);
+  assert.match(body, /href="https:\/\/www\.kbob\.admin\.ch\/fr\/construction-durable"/);
+});
+
+test('the building dossier opens to the other fields and to contributions', async () => {
+  const dossier = await readFile('dist/reflexions/pourquoi-construire-resilient/index.html', 'utf8');
+  const body = dossier.match(/<article>(.*)<\/article>/s)?.[1];
+  const fields = body.match(/<section id="interdependances">(.*?)<\/section>/s)?.[1];
+  assert.ok(fields);
+  assert.deepEqual([...fields.matchAll(/<h3>([^<]+)<\/h3>/g)].map((m) => m[1]), [
+    'Produire', 'Vivre', 'Ressources naturelles et écosystèmes',
+  ]);
+  assert.match(fields, /<a href="\/fondements\/">Prospérité et résilience des territoires<\/a>/);
+  const questions = body.match(/<ul class="questions" role="list">(.*?)<\/ul>/s)?.[1];
+  assert.equal([...questions.matchAll(/<li>/g)].length, 5);
+  assert.match(questions, /Comment comparer des investissements sur l’ensemble de leur cycle de vie \?/);
+  assert.match(body, /href="\/ressources\/">Explorer les ressources/);
+  assert.match(body, /href="\/#contact">Contribuer à la réflexion/);
+});
+
 test('the foundations present two sourced indicators in each of the four blocks', async () => {
   const html = await readFile('dist/fondements/index.html', 'utf8');
   const section = html.match(/<section id="indicateurs">(.*?)<\/section>/s)?.[1];
