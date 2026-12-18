@@ -4,6 +4,10 @@
   "url": "https://salza.ch/fr/bauteil-plattform",
   "publisher": "salza",
   "keywords": "composants bauteile",
+  "champs": [
+    "construire",
+    "produire"
+  ],
   "themes": [
     "circularite",
     "reemploi"

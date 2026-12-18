@@ -4,6 +4,10 @@
   "url": "https://atlas-regenmat.ch/#/",
   "publisher": "eth-zurich",
   "keywords": "carte AREMA regenmat",
+  "champs": [
+    "construire",
+    "produire"
+  ],
   "themes": [
     "circularite"
   ],

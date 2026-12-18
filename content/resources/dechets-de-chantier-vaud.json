@@ -4,6 +4,9 @@
   "url": "https://www.vd.ch/environnement/dechets/dechets-de-chantier",
   "publisher": "etat-de-vaud",
   "keywords": "OLED permis de construire démolition recyclage",
+  "champs": [
+    "construire"
+  ],
   "themes": [
     "circularite",
     "reemploi"

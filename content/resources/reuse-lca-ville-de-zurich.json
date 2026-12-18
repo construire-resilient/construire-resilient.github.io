@@ -4,6 +4,9 @@
   "url": "https://www.stadt-zuerich.ch/content/dam/web/de/aktuell/publikationen/2026/studien-netto-null/reuse-lca-studie.pdf",
   "publisher": "ville-de-zurich",
   "keywords": "ACV analyse de cycle de vie",
+  "champs": [
+    "construire"
+  ],
   "themes": [
     "reemploi",
     "transformation-bati"

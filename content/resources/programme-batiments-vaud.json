@@ -4,6 +4,9 @@
   "url": "http://www.vd.ch/themes/environnement/energie/subventions-programme-batiments",
   "publisher": "etat-de-vaud",
   "keywords": "propriétaires communes",
+  "champs": [
+    "construire"
+  ],
   "themes": [
     "energie",
     "transformation-bati"
