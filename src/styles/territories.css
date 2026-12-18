@@ -463,3 +463,15 @@ body :where(a, button, input, select, textarea, summary) { scroll-margin-block: 
   #repertoire #filter-panel { padding-top: 14px; }
   #repertoire #filter-panel + .active-filters { margin-top: 10px; }
 }
+
+/* Notice bibliographique d'une ressource documentaire : sous le titre, en gris, sans prendre
+   l'ascendant sur la description. Le tableau la porte sous le titre, sur une ligne unique. */
+.bibliography { color: var(--sub); font-size: 14px; line-height: 1.45; margin: 0 0 10px; }
+.resource-table .bibliography { display: block; margin: 6px 0 0; }
+/* En vue liste, la description reste dans la colonne de texte : la notice s'intercale entre
+   le titre et elle, et le lien garde sa ligne. */
+.resources.is-list .card .bibliography { grid-column: 1; grid-row: 3; margin: 4px 0 0; }
+.resources.is-list .card .bibliography + p { grid-column: 1; grid-row: 4; margin: 8px 0 0; }
+@media (max-width: 700px) {
+  .resources.is-list .card .bibliography { margin: 4px 0 0; }
+}

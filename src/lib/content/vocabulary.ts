@@ -28,6 +28,7 @@ export const terms = {
     { slug: 'formation-competences', label: 'Formation et compétences' },
     { slug: 'infrastructures', label: 'Infrastructures' },
     { slug: 'patrimoine-amenagement', label: 'Patrimoine et aménagement' },
+    { slug: 'economie-territoriale', label: 'Économie territoriale', synonyms: ['économie locale', 'ancrage local', 'modèles économiques territoriaux'] },
     { slug: 'entreprises-filieres', label: 'Entreprises et filières' },
     { slug: 'alimentation', label: 'Alimentation' },
     { slug: 'mobilite-proximite', label: 'Usages, mobilité et proximité' },
@@ -42,6 +43,8 @@ export const terms = {
     { slug: 'referentiel-mesure', label: 'Référentiel et mesure', synonyms: ['indicateur', 'SIA 2032', 'bilan carbone'] },
     { slug: 'cadre-legal', label: 'Cadre légal', synonyms: ['loi', 'ordonnance', 'directive'] },
     { slug: 'etude', label: 'Étude' },
+    // Ouvrage édité : livre, guide ou manuel publié, distinct d'une étude ou d'un outil en ligne.
+    { slug: 'ouvrage', label: 'Ouvrage', synonyms: ['livre', 'manuel'] },
   ]),
   profil: t([
     { slug: 'maitre', label: 'Maîtrise d’ouvrage' },
@@ -71,6 +74,8 @@ export const terms = {
     { slug: 'neuchatel', label: 'Neuchâtel', parent: 'romandie' },
     { slug: 'jura', label: 'Jura', parent: 'romandie' },
     { slug: 'berne', label: 'Berne · Jura bernois', parent: 'romandie' },
+    // Territoire hors Suisse romande : un ouvrage ou une ressource de portée internationale.
+    { slug: 'international', label: 'International' },
   ]),
 } as const;
 
@@ -169,7 +174,17 @@ export function checkResources(resources: readonly (ResourceTerms & { title: str
 }
 
 // Étiquette affichée au-dessus du titre : organisation puis types (ordre du vocabulaire).
+// Une ressource documentaire autonome n'a pas d'organisation : l'étiquette porte alors ses
+// seuls types, l'éditeur relevant de la notice bibliographique et non d'un acteur référencé.
 export const typeLabels = (r: { types: readonly string[] }) => terms.type.filter((x) => r.types.includes(x.slug)).map((x) => x.label);
-export const resourceLabel = (r: { types: readonly string[]; publisher: { name: string } }) => [r.publisher.name, typeLabels(r).join(', ')].filter(Boolean).join(' · ');
-// Texte de recherche invisible : mots-clés libres, organisation et synonymes des termes.
-export const searchText = (r: ResourceTerms & { keywords: string; publisher: { name: string } }) => [r.keywords, r.publisher.name, ...synonymsFor(r)].join(' ').trim();
+export const resourceLabel = (r: { types: readonly string[]; publisher?: { name: string } | null }) => [r.publisher?.name ?? '', typeLabels(r).join(', ')].filter(Boolean).join(' · ');
+// Notice bibliographique sobre : auteurs, éditeur, année et ISBN, sans mention vide.
+// `omitPublisher` sert au tableau, où l'éditeur occupe déjà la colonne « Publié par ».
+export const bibliographyLine = (
+  b: { authors: readonly string[]; publisher: string | null; year: number | null; isbn: string | null },
+  { omitPublisher = false }: { omitPublisher?: boolean } = {},
+) => [...(b.authors.length ? [b.authors.join(', ')] : []), ...(b.publisher && !omitPublisher ? [b.publisher] : []), ...(b.year ? [String(b.year)] : []), ...(b.isbn ? [`ISBN ${b.isbn}`] : [])].join(' · ');
+// Texte de recherche invisible : mots-clés libres, organisation, métadonnées bibliographiques
+// (auteurs, éditeur, année, ISBN) et synonymes des termes.
+export const searchText = (r: ResourceTerms & { keywords: string; publisher?: { name: string } | null; bibliography?: { authors: readonly string[]; publisher: string | null; year: number | null; isbn: string | null } | null }) =>
+  [r.keywords, r.publisher?.name ?? '', ...(r.bibliography?.authors ?? []), r.bibliography?.publisher ?? '', r.bibliography?.year ?? '', r.bibliography?.isbn ?? '', ...synonymsFor(r)].join(' ').trim();
