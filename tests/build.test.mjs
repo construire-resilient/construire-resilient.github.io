@@ -6,7 +6,7 @@ const staticPages=[
 ];
 test('all static pages are in French and are noindex',async()=>{for(const f of staticPages){const h=await readFile('dist/'+f,'utf8');assert.match(h,/lang="fr-CH"/);assert.match(h,/noindex, nofollow/);assert.match(h,/rel="canonical"/);assert.match(h,/Aller au contenu/);}});
 test('editor is absent from production',async()=>{await assert.rejects(access('dist/keystatic'));await assert.rejects(access('dist/api/keystatic'))});
-test('directory contains the approved resource names and no date column',async()=>{let h=await readFile('dist/ressources/index.html','utf8');const names=['Cirkla','Salza','Minergie','ecobau','SméO','Atlas of Regenerative Materials','Programme Bâtiments','Guide de la construction circulaire','Déchets de chantier','Reuse-LCA','Swiss-Inv','Cadre juridique du réemploi'];for(const x of names)assert.match(h,new RegExp(x));assert.equal([...h.slice(h.indexOf('id="resources"')).matchAll(/<article class="card"/g)].length,names.length);assert.doesNotMatch(h,/<th[^>]*>Dernière vérification/)});
+test('directory contains the approved resource names and no date column',async()=>{let h=await readFile('dist/ressources/index.html','utf8');const names=['Cirkla','Salza','Minergie','ecobau','SméO','Atlas of Regenerative Materials','Programme Bâtiments','Guide de la construction circulaire','Déchets de chantier','Reuse-LCA','Swiss-Inv','Cadre juridique du réemploi','L’entreprise hyper-locale'];for(const x of names)assert.match(h,new RegExp(x));assert.equal([...h.slice(h.indexOf('id="resources"')).matchAll(/<article class="card"/g)].length,names.length);assert.doesNotMatch(h,/<th[^>]*>Dernière vérification/)});
 test('directory intro carries the territorial wording and keeps its title',async()=>{const h=await readFile('dist/ressources/index.html','utf8');assert.match(h,/<h1>Explorer les ressources\.<\/h1>/);assert.match(h,/Une sélection de connaissances, d’outils et d’initiatives pour éclairer les décisions, nourrir les réflexions et accompagner les expérimentations en faveur de la résilience des territoires\./);assert.doesNotMatch(h,/Guides, outils et réseaux pour la construction durable/)});
 
 test('filters come from the vocabulary and every filter value exists on a card',async()=>{const h=await readFile('dist/ressources/index.html','utf8');for(const x of ['Champ d’exploration','Thématique','Type de ressource','Territoire','Programme de soutien','Réemploi'])assert.match(h,new RegExp(x));assert.doesNotMatch(h,/Thèmes et types|Votre profil|Moment du projet/);const cards=[...h.matchAll(/<article class="card"[^>]*>/g)].map(m=>m[0]);const present=new Set(cards.flatMap(c=>[...c.matchAll(/data-(?:champs|themes|types|profils|moments|territoires)="([^"]*)"/g)].flatMap(m=>m[1].split(' ')).filter(Boolean)));for(const m of h.matchAll(/<input type="checkbox" value="([^"]+)"/g))assert.ok(present.has(m[1])||['vaud','geneve','fribourg','valais','neuchatel','jura','berne'].includes(m[1]),m[1]);assert.match(h,/data-themes="[^"]*reemploi[^"]*"/);assert.match(h,/data-types="[^"]*outils[^"]*"/);assert.match(h,/data-search="[^"]*émissions grises/)});
@@ -15,10 +15,10 @@ test('theme and resource type are two separate filters, each with its own dropdo
 
 test('public concerned and project phase are removed from the filters, with no dropdown left',async()=>{const h=await readFile('dist/ressources/index.html','utf8');assert.doesNotMatch(h,/Filtres complémentaires|Public concerné|Phase du projet/);assert.doesNotMatch(h,/data-facet="profil"|data-facet="moment"/);assert.doesNotMatch(h,/facet-sublabel|data-group="complementaire"/);assert.equal([...h.matchAll(/<details class="multi"[^>]*>/g)].length,4,'un volet par filtre principal');assert.deepEqual([...h.matchAll(/<details class="multi"[^>]*data-group="([^"]+)"/g)].map(m=>m[1]),['champ','theme','type','territoire'])});
 
-test('the profile and phase metadata are preserved on every resource and in the search',async()=>{const h=await readFile('dist/ressources/index.html','utf8');const cards=[...h.slice(h.indexOf('id="resources"')).matchAll(/<article class="card"[^>]*>/g)].map(m=>m[0]);assert.equal(cards.length,12);for(const c of cards){assert.match(c,/data-profils="[^"]+"/);assert.match(c,/data-moments="[^"]+"/)}const fs=[...h.matchAll(/data-profils="([^"]*)"/g)].flatMap(m=>m[1].split(' '));assert.ok(fs.includes('maitre')&&fs.includes('collectivite')&&fs.includes('fournisseur'),'profils conservés');const ms=[...h.matchAll(/data-moments="([^"]*)"/g)].flatMap(m=>m[1].split(' '));assert.ok(ms.includes('financer')&&ms.includes('diagnostiquer')&&ms.includes('exploiter'),'phases conservées');assert.match(h,/data-search="[^"]*inventaire/,'synonyme d’une phase dans la recherche');assert.match(h,/data-search="[^"]*diagnostic avant démolition/)});
+test('the profile and phase metadata are preserved on every resource and in the search',async()=>{const h=await readFile('dist/ressources/index.html','utf8');const cards=[...h.slice(h.indexOf('id="resources"')).matchAll(/<article class="card"[^>]*>/g)].map(m=>m[0]);assert.equal(cards.length,13);for(const c of cards){assert.match(c,/data-profils="[^"]+"/);assert.match(c,/data-moments="[^"]+"/)}const fs=[...h.matchAll(/data-profils="([^"]*)"/g)].flatMap(m=>m[1].split(' '));assert.ok(fs.includes('maitre')&&fs.includes('collectivite')&&fs.includes('fournisseur'),'profils conservés');const ms=[...h.matchAll(/data-moments="([^"]*)"/g)].flatMap(m=>m[1].split(' '));assert.ok(ms.includes('financer')&&ms.includes('diagnostiquer')&&ms.includes('exploiter'),'phases conservées');assert.match(h,/data-search="[^"]*inventaire/,'synonyme d’une phase dans la recherche');assert.match(h,/data-search="[^"]*diagnostic avant démolition/)});
 
 test('the exploration field filter is rendered because two fields are represented, with no empty category',async()=>{const h=await readFile('dist/ressources/index.html','utf8');const block=h.match(/<details class="multi" data-facet="champ"[^>]*>(.*?)<\/details>/s)?.[1];assert.ok(block,'champ d’exploration absent');assert.deepEqual([...block.matchAll(/<input type="checkbox" value="([^"]+)"/g)].map(m=>m[1]),['construire','produire']);assert.doesNotMatch(block,/value="vivre"/);const cards=[...h.slice(h.indexOf('id="resources"')).matchAll(/<article class="card"[^>]*>/g)].map(m=>m[0]);assert.ok(cards.every(c=>/data-champs="[^"]+"/.test(c)));const multi=(c)=>c.match(/data-champs="([^"]*)"/)[1].split(' ');assert.ok(cards.some(c=>multi(c).length>1),'au moins une ressource relève de plusieurs champs');for(const m of h.matchAll(/data-facet="([a-z]+)"/g))assert.ok(cards.some(c=>c.includes('data-'+({theme:'themes',type:'types',territoire:'territoires',champ:'champs'}[m[1]])+'=')),m[1])});
-test('each resource shows its publisher above the title in cards and in the table',async()=>{const h=await readFile('dist/ressources/index.html','utf8');assert.match(h,/<th scope="col">Publié par<\/th>/);assert.equal([...h.slice(h.indexOf('id="resources"')).matchAll(/<p class="tag">[^<]+ · [^<]+<\/p>/g)].length,12);assert.match(h,/<p class="tag">ETH Zurich · Outil<\/p>/);assert.match(h,/<p class="tag">Cirkla · Outil, Référentiel et mesure<\/p>/);assert.match(h,/data-search="[^"]*Cirkla/)});
+test('each resource shows its publisher above the title in cards and in the table',async()=>{const h=await readFile('dist/ressources/index.html','utf8');assert.match(h,/<th scope="col">Publié par<\/th>/);assert.equal([...h.slice(h.indexOf('id="resources"')).matchAll(/<p class="tag">[^<]+ · [^<]+<\/p>/g)].length,12,'douze ressources rattachées à une organisation');assert.match(h,/<p class="tag">ETH Zurich · Outil<\/p>/);assert.match(h,/<p class="tag">Cirkla · Outil, Référentiel et mesure<\/p>/);assert.match(h,/<p class="tag">Ouvrage<\/p>/,'ressource sans organisation : l’étiquette ne porte que le type');assert.match(h,/data-search="[^"]*Cirkla/)});
 test('robots blocks crawlers',async()=>assert.match(await readFile('dist/robots.txt','utf8'),/Disallow: \/\s/));
 test('shared brand uses the local SVG symbol and keeps PNG touch icons',async()=>{for(const f of staticPages){const h=await readFile('dist/'+f,'utf8');assert.equal([...h.matchAll(/<img[^>]*class="brand"[^>]*>/g)].length,0);assert.match(h,/src="\/assets\/images\/symbole\.svg"/);assert.doesNotMatch(h,/symbole-provisoire\.png/);assert.match(h,/favicon-32\.png/);assert.match(h,/apple-touch-icon\.png/);}});
 
@@ -248,4 +248,74 @@ test('the foundations present two sourced indicators in each of the four blocks'
   });
   assert.match(blocks[1][1], /Estimation officielle de l’OFS/);
   assert.match(section, /Socle transversal aux trois champs/);
+});
+test('the standalone book is rendered in the three views with a sober bibliography', async () => {
+  const h = await readFile('dist/ressources/index.html', 'utf8');
+  const directory = h.slice(h.indexOf('id="resources"'));
+  // Vue cartes : étiquette de type seule, notice sous le titre, description et lien conservés.
+  const card = directory.match(/<article class="card"[^>]*data-types="ouvrage"[^>]*>.*?<\/article>/s)?.[0];
+  assert.ok(card, 'carte de l’ouvrage');
+  assert.match(card, /<p class="tag">Ouvrage<\/p>/);
+  assert.match(card, /<h3>L’entreprise hyper-locale : Réinventer les modèles économiques à partir des territoires<\/h3><p class="bibliography">Boris Chabanel, Arnaud Florentin, Élisabeth Laville, Annabelle Richard · Pearson · 2023 · ISBN 9782744068553<\/p><p>Un ouvrage qui explore la création de valeur/);
+  assert.match(card, /href="https:\/\/payot\.ch\/p\/entreprise-hyper-locale-9782744068553"[^>]*>Visiter la ressource/);
+  assert.equal([...card.matchAll(/<p class="bibliography">/g)].length, 1, 'une seule notice, sans doublon');
+  // Aucune organisation rattachée : aucun lien d’agenda, sans erreur de rendu.
+  assert.match(card, /data-agenda-url(?![=])/, 'aucun lien d’agenda sans organisation');
+  // Le lien Payot a été vérifié avant renseignement de la date de vérification.
+  assert.match(card, /data-last-verified="\d{4}-\d{2}-\d{2}"/, 'vérification datée');
+  // Vue liste : la notice s’intercale entre le titre et la description.
+  assert.match(card, /<\/h3><p class="bibliography">[^<]+<\/p><p>/);
+  // Vue tableau : l’éditeur occupe la colonne « Publié par », la notice garde auteurs, année, ISBN.
+  const row = directory.match(/<tr data-name="L’entreprise hyper-locale[^>]*>.*?<\/tr>/s)?.[0];
+  assert.ok(row, 'ligne du tableau');
+  assert.match(row, /<span class="bibliography">Boris Chabanel, Arnaud Florentin, Élisabeth Laville, Annabelle Richard · 2023 · ISBN 9782744068553<\/span>/);
+  assert.match(row, /<td>Ouvrage<\/td><td>Pearson<\/td><\/tr>/);
+  assert.doesNotMatch(row, /<td>—<\/td>/, 'l’éditeur bibliographique remplit la colonne');
+  // Les ressources rattachées à une organisation gardent leur rendu : aucune notice ajoutée.
+  const others = [...directory.matchAll(/<article class="card"[^>]*>.*?<\/article>/gs)].map((m) => m[0]).filter((c) => !c.includes('data-types="ouvrage"'));
+  assert.equal(others.length, 12);
+  assert.ok(others.every((c) => !c.includes('class="bibliography"')));
+  assert.ok(others.every((c) => /data-agenda-url/.test(c)), 'les cartes des organisations gardent leur attribut d’agenda');
+});
+
+test('the bibliography is searchable by author, publisher, year and ISBN', async () => {
+  const h = await readFile('dist/ressources/index.html', 'utf8');
+  const card = h.slice(h.indexOf('id="resources"')).match(/<article class="card"[^>]*data-types="ouvrage"[^>]*>/s)?.[0];
+  const search = card.match(/data-search="([^"]*)"/)?.[1];
+  assert.ok(search);
+  for (const expected of ['Boris Chabanel', 'Annabelle Richard', 'Pearson', '2023', '9782744068553']) assert.ok(search.includes(expected), expected);
+  assert.match(card, /data-search="[^"]*économie locale/, 'synonyme de la thématique');
+  assert.match(card, /data-search="[^"]*livre/, 'synonyme du type');
+  // Le texte de recherche de l’en-tête reprend les mêmes métadonnées.
+  for (const page of ['dist/mentions-legales/index.html', 'dist/confidentialite/index.html']) {
+    const data = JSON.parse((await readFile(page, 'utf8')).match(/<script type="application\/json" id="header-search-data">(.*?)<\/script>/s)[1]);
+    const entry = data.find((d) => d.title.startsWith('L’entreprise hyper-locale'));
+    assert.ok(entry, page);
+    for (const expected of ['Boris Chabanel', 'Pearson', '9782744068553']) assert.ok(entry.keywords.includes(expected), page + ' : ' + expected);
+    assert.equal(entry.label, 'Ouvrage');
+  }
+});
+
+test('the new filter values are offered once and filter the book alone', async () => {
+  const h = await readFile('dist/ressources/index.html', 'utf8');
+  const block = (facet) => h.match(new RegExp('<details class="multi" data-facet="' + facet + '"[\\s\\S]*?</details>'))?.[0];
+  assert.equal([...block('theme').matchAll(/value="economie-territoriale"/g)].length, 1);
+  assert.match(block('theme'), /> Économie territoriale</);
+  assert.equal([...block('type').matchAll(/value="ouvrage"/g)].length, 1);
+  assert.match(block('type'), /> Ouvrage</);
+  assert.equal([...block('territoire').matchAll(/value="international"/g)].length, 1);
+  assert.match(block('territoire'), /> International</);
+  // Le territoire international ne fabrique pas de portée suisse : aucune portée héritée.
+  assert.match(block('territoire'), /<input type="checkbox" value="international" data-scope="international"> International/);
+  // La hiérarchie suisse reste intacte autour de lui.
+  assert.match(block('territoire'), /value="vaud" data-scope="vaud romandie national"/);
+  assert.doesNotMatch(block('territoire'), /value="national"/);
+  // Chaque nouvelle valeur n’apparaît que sur la carte de l’ouvrage.
+  const cards = [...h.slice(h.indexOf('id="resources"')).matchAll(/<article class="card"[^>]*>/g)].map((m) => m[0]);
+  const values = (c, attr) => (c.match(new RegExp('data-' + attr + '="([^"]*)"'))?.[1] || '').split(' ').filter(Boolean);
+  for (const [attr, value] of [['themes', 'economie-territoriale'], ['types', 'ouvrage'], ['territoires', 'international']]) {
+    assert.deepEqual(cards.filter((c) => values(c, attr).includes(value)).length, 1, attr);
+  }
+  // Ni groupe complémentaire ni facette retirée ne reviennent.
+  assert.doesNotMatch(h, /data-facet="profil"|data-facet="moment"|Filtres complémentaires/);
 });
