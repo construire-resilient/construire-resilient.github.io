@@ -27,6 +27,27 @@ test('the homepage presents the territorial laboratory and retains its contact e
   assert.match(html, /id="contact-form"/);
 });
 
+test('the homepage gives the vision and the method an editorial composition', async () => {
+  const html = await readFile('dist/index.html', 'utf8');
+  const vision = html.match(/<section class="manifest" id="vision">(.*?)<\/section>/s)?.[1];
+  const method = html.match(/<section class="method" id="demarche">(.*?)<\/section>/s)?.[1];
+  assert.ok(vision && method);
+  assert.match(vision, /<h2>Valoriser l’existant\. Créer de la valeur dans la durée\. Avancer ensemble\.<\/h2>/);
+  assert.doesNotMatch(html, /Faire avec l’existant\./);
+  assert.match(vision, /<div class="convictions">(?:<p><strong>[^<]+<\/strong> [^<]+<\/p>){3}<\/div>/);
+  assert.doesNotMatch(vision, /class="(?:principle|card|tile)"/);
+  const steps = [...method.matchAll(/<div class="method-step">\s*<h3>([^<]+)<\/h3>/g)].map(([, name]) => name);
+  assert.deepEqual(steps, ['Penser', 'Expérimenter', 'Partager']);
+  assert.doesNotMatch(method, /<(?:ol|ul|svg)\b/);
+  for (const sentence of [
+    'Explorer les interdépendances entre cadre bâti, économie, ressources et société et confronter les idées aux connaissances disponibles.',
+    'Éprouver progressivement des pistes et des méthodes avec les acteurs qui souhaitent s’y associer, et en documenter les limites.',
+    'Partager les connaissances, confronter les expériences et mettre les enseignements à disposition de tous pour favoriser leur réutilisation.',
+  ]) assert.ok(method.includes(sentence), sentence);
+  assert.match(method, /href="\/fondements\/">Lire les réflexions/);
+  assert.match(method, /href="\/ressources\/">Explorer les ressources/);
+});
+
 test('reflections and the building dossier have direct routes, section links and closed statistical sources', async () => {
   const foundations = await readFile('dist/fondements/index.html', 'utf8');
   const dossier = await readFile('dist/reflexions/pourquoi-construire-resilient/index.html', 'utf8');
