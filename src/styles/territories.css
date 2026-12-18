@@ -89,7 +89,7 @@ body :where(a, button, input, select, textarea, summary) { scroll-margin-block: 
 .fields h2 { margin-bottom: 12px; }
 .fields-intro { max-width: 720px; margin-bottom: 28px; color: var(--sub); font-size: 18px; }
 
-.field-grid, .method-steps, .model-fields, .approach-grid {
+.field-grid, .model-fields, .approach-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
@@ -101,7 +101,7 @@ body :where(a, button, input, select, textarea, summary) { scroll-margin-block: 
   line-height: 1.2;
 }
 .field-subtitle { margin-bottom: 12px; font-weight: 700; line-height: 1.4; }
-.field p:not(.field-subtitle), .shared-ground p, .method-steps p { color: var(--sub); }
+.field p:not(.field-subtitle), .shared-ground p { color: var(--sub); }
 .field ul { margin: 14px 0 0; padding-inline-start: 1.1em; list-style: disc; font-size: 15px; }
 .field li + li { margin-top: 4px; }
 .field .text-link {
@@ -113,7 +113,7 @@ body :where(a, button, input, select, textarea, summary) { scroll-margin-block: 
 .field .text-link, .vision-more { color: var(--accent); }
 
 .shared-ground { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--line); }
-.shared-ground h3, .method-steps h3 { margin-bottom: 5px; font-size: 18px; }
+.shared-ground h3 { margin-bottom: 5px; font-size: 18px; }
 
 .capital-grid > div, .dossier-tile {
   padding: 22px;
@@ -123,10 +123,33 @@ body :where(a, button, input, select, textarea, summary) { scroll-margin-block: 
 }
 .vision-more { margin-top: 28px; }
 
+/* Les trois convictions prolongent le manifeste sans le découper en blocs. */
+.convictions { margin-top: 34px; }
+.convictions p { margin-bottom: 14px; font-size: 18px; }
+.convictions p:last-child { margin-bottom: 0; }
+.convictions strong { color: var(--ink); font-weight: 700; }
+
 .method { padding: 80px 0; background: var(--pale); }
-.method-steps { gap: 26px; margin-top: 30px; }
-.method-steps > div { border-top: 1px solid var(--line); padding-top: 15px; }
-.method-steps .text-link { color: var(--accent); font-size: 15px; }
+
+/* Trois lignes éditoriales : intitulé aligné à gauche, texte à droite. */
+.method-steps { margin-top: 28px; }
+.method-step {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: clamp(16px, 2.5vw, 44px);
+  padding: 28px 0 30px;
+  border-top: 1px solid var(--line);
+}
+.method-step:first-child { padding-top: 24px; }
+.method-step h3 {
+  margin: 0;
+  font-size: clamp(19px, 1.7vw, 23px);
+  line-height: 1.25;
+}
+.method-step div { min-width: 0; }
+.method-step p { margin: 0 0 10px; color: var(--sub); }
+.method-step p:last-child { margin-bottom: 0; }
+.method-step .text-link { color: var(--accent); font-size: 15px; }
 
 .reflection { padding: 28px 0 84px; }
 .reflection-intro { align-items: start; margin: 24px 0 40px; }
@@ -224,8 +247,9 @@ body :where(a, button, input, select, textarea, summary) { scroll-margin-block: 
 .reflection-list li { margin-bottom: 8px; }
 
 @media (max-width: 850px) {
-  .field-grid, .method-steps, .capital-grid.approach-grid { grid-template-columns: minmax(0, 1fr); }
+  .field-grid, .capital-grid.approach-grid { grid-template-columns: minmax(0, 1fr); }
   .fields { padding: 42px 0 55px; }
+  .method-step { grid-template-columns: minmax(0, 1fr); gap: 8px; }
 }
 @media (max-width: 700px) {
   .hero h1 { font-size: clamp(34px, 8.8vw, 50px); }
