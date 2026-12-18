@@ -1,8 +1,8 @@
 // Source unique du vocabulaire : facettes, termes, groupes de filtres.
 // Keystatic (options), Zod (enums), filtres du répertoire et recherche en dérivent.
 // Modifier un identifiant (slug) impose de migrer les fichiers de content/resources/.
-// Renommer un libellé n'y touche pas : le filtre « Public concerné » garde le champ `profiles`,
-// le filtre « Phase du projet » le champ `moments`.
+// Renommer un libellé n'y touche pas : les facettes `profiles` et `moments` gardent leurs
+// identifiants bien qu'elles ne soient plus proposées comme filtres (voir filterGroups).
 type Term = { slug: string; label: string; synonyms?: string[]; parent?: string; selectable?: boolean };
 const t = <const T extends readonly Term[]>(list: T) => list;
 
@@ -22,6 +22,18 @@ export const terms = {
     { slug: 'energie', label: 'Énergie' },
     { slug: 'energie-grise', label: 'Énergie grise', synonyms: ['émissions grises', 'empreinte carbone des matériaux', 'gaz à effet de serre'] },
     { slug: 'transformation-bati', label: 'Transformation du bâti existant', synonyms: ['rénovation', 'transformer plutôt que démolir', 'surélévation', 'déconstruction'] },
+    // Thématiques ouvertes à l'ensemble des enjeux territoriaux : elles reprennent les sujets
+    // des trois champs d'exploration et du socle commun présentés sur l'accueil. Un terme sans
+    // ressource reste masqué par visibleTerms : aucune catégorie vide n'est affichée.
+    { slug: 'formation-competences', label: 'Formation et compétences' },
+    { slug: 'infrastructures', label: 'Infrastructures' },
+    { slug: 'patrimoine-amenagement', label: 'Patrimoine et aménagement' },
+    { slug: 'entreprises-filieres', label: 'Entreprises et filières' },
+    { slug: 'alimentation', label: 'Alimentation' },
+    { slug: 'mobilite-proximite', label: 'Usages, mobilité et proximité' },
+    { slug: 'cohesion-sociale', label: 'Cohésion sociale' },
+    { slug: 'gouvernance-adaptation', label: 'Gouvernance et adaptation collective' },
+    { slug: 'ressources-naturelles', label: 'Ressources naturelles et écosystèmes' },
   ]),
   type: t([
     { slug: 'outils', label: 'Outil' },
@@ -85,9 +97,10 @@ export const facets = {
 } as const satisfies Record<FacetId, { label: string; field: string; attr: string; required: boolean }>;
 
 // Groupes affichés dans le répertoire ; `id` sert aux attributs data-group.
-// Chaque facette porte son propre libellé de filtre : « Thématique » et « Type de ressource » sont
-// deux filtres distincts, « Public concerné » et « Phase du projet » sont réunis dans les filtres
-// complémentaires. Un groupe à plusieurs facettes les affiche sous un intitulé commun.
+// Quatre filtres principaux, chacun sur une seule facette : Champ d'exploration, Thématique,
+// Type de ressource et Territoire. `profiles` et `moments` ne sont plus proposés comme filtres :
+// leurs métadonnées restent dans les ressources, validées par Zod, éditables dans Keystatic et
+// interrogées par la recherche.
 // `minTerms` : nombre de choix visibles à partir duquel le groupe est affiché. Le champ
 // d'exploration n'apparaît qu'à partir de deux champs représentés : un seul champ ne filtre rien.
 // Les autres groupes restent affichés comme auparavant, même avec un seul choix utile.
@@ -96,19 +109,12 @@ export const filterGroups = [
   { id: 'theme', label: 'Thématique', facets: [{ id: 'theme', label: 'Thématique', summary: 'Toutes les thématiques', instruction: 'Choisir une ou plusieurs thématiques' }] },
   { id: 'type', label: 'Type de ressource', facets: [{ id: 'type', label: 'Type de ressource', summary: 'Tous les types', instruction: 'Choisir un ou plusieurs types de ressource' }] },
   { id: 'territoire', label: 'Territoire', facets: [{ id: 'territoire', label: 'Territoire', summary: 'Tous les territoires', instruction: 'Choisir un ou plusieurs territoires' }] },
-  {
-    id: 'complementaire', label: 'Filtres complémentaires', facets: [
-      { id: 'profil', label: 'Public concerné', summary: 'Tous les publics', instruction: 'Choisir un ou plusieurs publics concernés' },
-      { id: 'moment', label: 'Phase du projet', summary: 'Toutes les phases', instruction: 'Choisir une ou plusieurs phases du projet' },
-    ],
-  },
 ] as const satisfies readonly { id: string; label: string; minTerms?: number; facets: readonly { id: FacetId; label: string; summary: string; instruction: string }[] }[];
 
 export const kindValues = organisationKinds.map((k) => k.value) as unknown as [(typeof organisationKinds)[number]['value'], ...(typeof organisationKinds)[number]['value'][]];
 
-// Facettes dans l'ordre du vocabulaire, puis facettes réelles des groupes affichés.
+// Facettes dans l'ordre du vocabulaire.
 export const facetIds = Object.keys(terms) as FacetId[];
-export const groupFacetIds = filterGroups.flatMap((g) => g.facets.map((f) => f.id));
 
 export const slugs = <F extends FacetId>(facet: F) => terms[facet].map((x) => x.slug) as unknown as [TermSlug<F>, ...TermSlug<F>[]];
 export const termOptions = (facet: FacetId) => terms[facet].map((x) => ({ label: x.label, value: x.slug }));
