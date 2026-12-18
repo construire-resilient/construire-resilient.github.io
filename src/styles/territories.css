@@ -426,3 +426,55 @@ body :where(a, button, input, select, textarea, summary) { scroll-margin-block: 
   .model-fields, .capital-grid, .indicator-values { grid-template-columns: minmax(0, 1fr); }
   .model-fields > div + div { border-top: 1px solid var(--line); border-left: none; }
 }
+
+/* Répertoire : un groupe de filtres par colonne, qu'il en reste quatre ou cinq selon la
+   visibilité du champ d'exploration. Les filtres complémentaires portent deux facettes, chacune
+   nommée par son propre libellé (« Public concerné », « Phase du projet ») : sur large écran sa
+   colonne s'étend sur deux pistes pour que les deux listes ne s'empilent pas. */
+.filter-field + .filter-field { margin-top: 14px; }
+.facet-sublabel {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--sub);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+/* L'intitulé de la facette et l'instruction du volet portent déjà le sens ; le legend, qui
+   déborderait de la bordure du fieldset en passant à la ligne, reste dans le nom accessible. */
+.multi legend {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+#repertoire .facet-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+/* Les filtres complémentaires occupent la ligne entière : leurs deux facettes côte à côte
+   gardent chacune la largeur d'un filtre ordinaire. */
+#repertoire .facet-grid > .facet[data-group='complementaire'] {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 12px;
+  align-content: start;
+}
+#repertoire .facet[data-group='complementaire'] > .facet-label { grid-column: 1 / -1; }
+#repertoire .facet[data-group='complementaire'] .filter-field + .filter-field { margin-top: 0; }
+@media (max-width: 900px) {
+  #repertoire .facet-grid { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+}
+@media (max-width: 700px) {
+  #repertoire .facet-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+}
+@media (max-width: 560px) {
+  #repertoire .facet-grid > .facet[data-group='complementaire'] { display: block; }
+  #repertoire .facet[data-group='complementaire'] .filter-field + .filter-field { margin-top: 14px; }
+}
+@media (max-width: 430px) {
+  #repertoire .facet-grid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+}
