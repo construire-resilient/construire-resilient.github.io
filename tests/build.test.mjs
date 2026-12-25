@@ -30,8 +30,11 @@ test('search text includes the publisher and term synonyms, and the tag is built
 test('the homepage presents the territorial laboratory and retains its contact entry point', async () => {
   const html = await readFile('dist/index.html', 'utf8');
   assert.match(html, /Construire les conditions d’une\s*<em>prospérité durable<\/em>\./);
-  assert.match(html, /Construire Résilient est une initiative qui vise à ouvrir un espace de réflexion, d’expérimentation et de partage pour les personnes qui contribuent à la résilience des territoires\./);
-  assert.match(html, /Vous souhaitez approfondir une problématique, explorer de nouvelles approches, expérimenter une solution ou contribuer à une réflexion collective \?/);
+  assert.match(html, /Construire Résilient est une initiative ouverte aux personnes qui souhaitent croiser leurs expériences, approfondir des questions communes et contribuer à la résilience des territoires\./);
+  assert.match(html, /<h2>Une idée ou une question \?<\/h2>/);
+  assert.match(html, /Vous souhaitez partager une expérience, approfondir une problématique ou explorer une piste de travail \? Échangeons autour de cette initiative\./);
+  assert.match(html, /Le formulaire ci-dessous n’est pas encore actif : aucun message ne peut être transmis tant que le service de contact n’est pas configuré et validé\./);
+  assert.match(html, /Un laboratoire d’idées et d’expérimentation au service d’un commun, pour explorer comment créer de la valeur économique tout en préservant les ressources et les conditions de vie des territoires\./);
   assert.doesNotMatch(html, /Le premier champ abordé est la construction|linkedin\.com|Sustainability, for real\./i);
   assert.match(html, /href="\/fondements\/"[^>]*>Réflexions<\/a>/);
   assert.match(html, /id="contact-form"/);
@@ -50,9 +53,9 @@ test('the homepage gives the vision and the method an editorial composition', as
   assert.deepEqual(steps, ['Penser', 'Expérimenter', 'Partager']);
   assert.doesNotMatch(method, /<(?:ol|ul|svg)\b/);
   for (const sentence of [
-    'Explorer les interdépendances entre cadre bâti, économie, ressources et société et confronter les idées aux connaissances disponibles.',
-    'Éprouver progressivement des pistes et des méthodes avec les acteurs qui souhaitent s’y associer, et en documenter les limites.',
-    'Partager les connaissances, confronter les expériences et mettre les enseignements à disposition de tous pour favoriser leur réutilisation.',
+    'Croiser les connaissances, les expériences et les perspectives pour mieux comprendre les enjeux des territoires.',
+    'Explorer et éprouver progressivement des pistes de réponse à des besoins concrets, avec les acteurs qui souhaitent s’y associer.',
+    'Mettre en commun les connaissances, les expériences et les enseignements pour permettre leur appropriation et leur réutilisation.',
   ]) assert.ok(method.includes(sentence), sentence);
   assert.match(method, /href="\/fondements\/">Lire les réflexions/);
   assert.match(method, /href="\/ressources\/">Explorer les ressources/);
@@ -78,9 +81,10 @@ test('the three exploration fields carry the retained themes, in equal standing,
     'L’économie productive et les ressources',
     'La société et la qualité de vie',
   ]);
-  // Un seul champ porte un dossier : aucun champ n’est présenté comme le champ principal.
+  // Un seul champ porte un dossier ; Produire et Vivre ne sont pas présentés comme secondaires, et le bâti n’est nommé qu’une fois comme première exploration.
   assert.equal([...section.matchAll(/href="\/reflexions\/pourquoi-construire-resilient\/"/g)].length, 1);
-  assert.ok(!/premier champ|champ principal|champ pilote/i.test(section));
+  assert.match(section, /<h2 id="fields-title">Trois champs d’exploration\.<\/h2>\s*<p class="fields-intro">Le cadre bâti, l’économie et la vie collective se façonnent mutuellement\. À partir d’une première exploration du cadre bâti, la démarche s’ouvre aux interdépendances entre ces trois champs\.<\/p>/);
+  assert.ok(!/premier terrain|premier champ|champ principal|champ pilote|champs? secondaires?/i.test(section));
   const base = section.match(/<div class="shared-ground">(.*?)<\/div>/s)?.[1];
   assert.ok(base);
   assert.match(base, /<h3>Ressources naturelles et écosystèmes<\/h3>/);
@@ -91,6 +95,7 @@ test('the vision states the broader third principle without losing the two other
   const html = await readFile('dist/index.html', 'utf8');
   const vision = html.match(/<section class="manifest" id="vision">(.*?)<\/section>/s)?.[1];
   assert.ok(vision);
+  assert.match(vision, /<p class="lead">La prospérité d’un territoire repose sur sa capacité à créer de la valeur dans la durée, à préserver les ressources dont il dépend et à s’adapter aux changements\.<\/p>/);
   assert.match(vision, /<p><strong>Partir du territoire<\/strong> Mobiliser les savoir-faire locaux et diversifier les possibilités d’approvisionnement\.<\/p>/);
   assert.match(vision, /<p><strong>Préserver les ressources<\/strong> Maîtriser les besoins, faire durer les biens et favoriser le réemploi\.<\/p>/);
   assert.match(vision, /<p><strong>Cultiver les liens<\/strong> Partager les connaissances et renforcer la coopération entre les métiers et les communautés\.<\/p>/);
@@ -116,8 +121,8 @@ test('the about section keeps its title and first paragraph and states the colle
   const section = html.match(/<section class="about" id="apropos">(.*?)<\/section>/s)?.[1];
   assert.ok(section);
   assert.match(section, /<h2>Un projet qui se construit ensemble\.<\/h2>/);
-  assert.match(section, /<p>Construire Résilient est une initiative qui vise à ouvrir un espace de réflexion, d’expérimentation et de partage pour les personnes qui contribuent à la résilience des territoires\.<\/p>/);
-  assert.match(section, /<p>La démarche a vocation à réunir des contributions issues de différents horizons et à faire émerger des réflexions, des publications et des expérimentations communes\.<\/p>/);
+  assert.match(section, /<p>Construire Résilient est une initiative ouverte aux personnes qui souhaitent croiser leurs expériences, approfondir des questions communes et contribuer à la résilience des territoires\.<\/p>/);
+  assert.match(section, /<p>Elle a vocation à faire émerger des réflexions, des publications et des expérimentations nourries par la diversité des métiers et des savoir-faire\.<\/p>/);
   assert.doesNotMatch(section, /démarre par le cadre bâti|gouvernance partagée|s’ouvrir progressivement à des contributeurs/);
 });
 
@@ -125,9 +130,9 @@ test('the landing page metadata and sharing tags carry no construction-only posi
   const html = await readFile('dist/index.html', 'utf8');
   const head = html.slice(0, html.indexOf('</head>'));
   assert.match(head, /<title>Construire Résilient \| Prospérité et résilience des territoires<\/title>/);
-  assert.match(head, /<meta name="description" content="Un laboratoire d’idées et d’expérimentation pour des territoires prospères et résilients en Suisse romande\.">/);
+  assert.match(head, /<meta name="description" content="Un laboratoire d’idées et d’expérimentation pour explorer les liens entre économie durable, ressources naturelles et résilience des territoires\.">/);
   assert.match(head, /<meta property="og:title" content="Construire Résilient \| Prospérité et résilience des territoires">/);
-  assert.match(head, /<meta property="og:description" content="Un laboratoire d’idées et d’expérimentation pour des territoires prospères et résilients en Suisse romande\.">/);
+  assert.match(head, /<meta property="og:description" content="Un laboratoire d’idées et d’expérimentation pour explorer les liens entre économie durable, ressources naturelles et résilience des territoires\.">/);
   assert.match(head, /<meta property="og:locale" content="fr_CH">/);
   assert.match(head, /"@type":"WebSite","name":"Construire Résilient"/);
   assert.doesNotMatch(head, /bâti|construction durable|génie civil/i);

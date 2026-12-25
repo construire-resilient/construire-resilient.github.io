@@ -182,3 +182,6 @@ h1,h2,h3,.brand,.eyebrow,.label{font-family:Montserrat,system-ui,sans-serif}.her
 
 .resource-title-link,.legal-page a{text-decoration:underline;text-underline-offset:3px}
 .legal-page h1{line-height:1.15;letter-spacing:-.035em;margin-bottom:.45em}.legal-page h2{line-height:1.25}
+
+/* Hero (ordinateur) : resserrer les espacements internes de la colonne droite ; l’alignement sur le bas de l’accroche est assuré par la grille existante, sans hauteur fixe. */
+@media(min-width:701px){.hero .intro-right p{margin-bottom:10px}.hero .hero-actions{row-gap:6px}}
