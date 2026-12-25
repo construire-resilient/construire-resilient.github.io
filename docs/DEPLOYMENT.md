@@ -1,9 +1,11 @@
 # Déploiement — Construire Résilient (GitHub Pages)
 
 Procédure de publication manuelle du site statique vers GitHub Pages, préparée pour
-le ticket `sywide/construire-resilient-www` #5. **Aucune étape de ce document n’est
-automatique** : chaque publication, chaque synchronisation vers le miroir GitHub et
-chaque changement de configuration GitHub Pages requiert un accord explicite.
+le ticket `sywide/construire-resilient-www` #5 et exécutée pour la première fois le
+25 décembre 2026 (révision `af3a889a504dc963dcc47bc30ce1aa1e53c48693`, run 51847564948).
+**Aucune étape de ce document n'est automatique** : chaque publication, chaque
+synchronisation vers le miroir GitHub et chaque changement de configuration GitHub
+Pages requiert un accord explicite.
 
 ## État et dépendances
 
@@ -13,7 +15,7 @@ chaque changement de configuration GitHub Pages requiert un accord explicite.
 - URL canonique du site : `https://construire-resilient.github.io` (`SITE_URL`), chemin de base `/` (site utilisateur, racine du dépôt).
 - Politique d’indexation actuelle, préservée : `noindex, nofollow` dans les pages et `robots.txt` en `Disallow: /`. Tout changement d’indexation requiert une approbation explicite distincte.
 - Profil partagé repris : `bacworks/web-platform` #33, **livré et fermé le 25 décembre 2026**, révision `a0d0ef924c56fd550fdf50bfc483cb309b0731d1` (`deployment/github-pages/pages.yml` et son README). Le workflow de ce dépôt est adapté de ce modèle, actions épinglées par SHA de commit comme le demande le profil ; les adaptations propres au site sont listées dans `PROJECT-BASE.md`.
-- La branche `gh-pages` existante sur GitHub (déploiements manuels antérieurs du `dist/` construit localement) n’est ni supprimée ni modifiée par cette procédure tant que les réglages GitHub Pages n’ont pas basculé explicitement sur le workflow. Sa suppression ou la migration des réglages Pages sont hors périmètre du ticket #5.
+- Les réglages GitHub Pages sont basculés sur *GitHub Actions* depuis le 25 décembre 2026. L'ancienne branche `gh-pages` (déploiements manuels antérieurs du `dist/` construit localement) subsiste mais n'est plus la source de publication ; son sort reste une décision séparée.
 
 ## 1. Identifier le commit approuvé sur Codeberg `main`
 
@@ -23,14 +25,10 @@ git rev-parse origin/main
 git log -1 --oneline origin/main
 ```
 
-Le SHA complet ainsi obtenu est la révision candidate. Il doit être l’objet d’un
-accord explicite (par exemple validation du ticket ou de la pull request qui l’a
-produit). Tant que la révision n’est pas sur `origin/main`, elle n’est pas publiable
+Le SHA complet ainsi obtenu est la révision candidate. Il doit être l'objet d'un
+accord explicite (par exemple validation du ticket ou de la pull request qui l'a
+produit). Tant que la révision n'est pas sur `origin/main`, elle n'est pas publiable
 par cette procédure.
-
-> Point de vigilance au 25 décembre 2026 : le commit publié manuellement sur GitHub
-> `main` (`ade7e90`) n’est pas encore sur Codeberg `main` (`3441f30`) ; il doit d’abord
-> y être porté (pull request ou fusion), faute de quoi l’étape 2 s’arrête, comme prévu.
 
 ## 2. Synchroniser `main` vers le miroir GitHub (avance rapide uniquement)
 
@@ -73,7 +71,7 @@ contrôles avant de téléverser l’artefact.
 ## 4. Déclencher la publication (accord explicite requis)
 
 1. Vérifier l’étape 2 : `github/main` == `origin/main` == SHA approuvé.
-2. Sur GitHub : **Actions → Publish GitHub Pages → Run workflow**, branche `main`,
+2. Sur GitHub : **Actions → Publish to GitHub Pages → Run workflow**, branche `main`,
    `ref` = SHA complet approuvé (ou `main` si sa tête est déjà ce SHA), `confirm_commit`
    = ce même SHA complet, `base_path` vide (site servi à la racine ; le workflow refuse
    toute valeur non vide).
@@ -123,9 +121,11 @@ garde-fou d’ancestralité déclenché **et** push en avance rapide refusé par
 distant (OK, la procédure s’arrête), puis sélection de la révision antérieure
 vérifiée pour le rollback (OK, SHA sélectionné == SHA attendu, ancêtre de `main`).
 
-## 8. Contrôles restant à faire sur GitHub Pages (après accord explicite)
+## 8. Réglages GitHub effectués et première publication (25 décembre 2026)
 
-- Confirmer dans les réglages du dépôt GitHub que la source Pages est « GitHub Actions » (et non plus la branche `gh-pages`) avant le premier dispatch ; décider alors du sort de la branche `gh-pages`, hors périmètre du ticket #5.
-- Protéger si souhaité l’environnement `github-pages` (approbations requises) et restreindre qui peut lancer le workflow.
-- Exécuter un premier dispatch manuel, puis les contrôles de l’étape 5 sur le site réel, y compris l’absence de routes Keystatic et le comportement des formulaires désactivés.
-- Porter le commit `ade7e90` sur Codeberg `main` (voir l’avertissement de l’étape 1) avant la première synchronisation conforme à cette procédure.
+- Source des réglages Pages GitHub basculée sur *GitHub Actions* ; l'ancienne branche `gh-pages` n'est plus la source de publication, son sort reste une décision séparée.
+- Environnement `github-pages` protégé par approbations requises ; politiques de branches existantes (`main`, `gh-pages`) conservées.
+- Premier dispatch manuel exécuté : révision `af3a889a504dc963dcc47bc30ce1aa1e53c48693` concordante sur Codeberg et GitHub `main`, run GitHub Actions 51847564948, jobs de build et de déploiement verts.
+- Contrôles de l'étape 5 exécutés sur le site réel : six routes en 200, `/keystatic/` en 404, canoniques et `noindex`/`robots.txt` inchangés, assets en 200, aucune erreur console ; formulaires toujours désactivés.
+
+Reste mineur, hors périmètre du ticket #5 : décider du sort de la branche `gh-pages` ; ré-épingler les actions lors de la dépréciation Node 20 signalée par GitHub (les actions épinglées sont exécutées sur Node 24 en attendant).
