@@ -12,7 +12,7 @@ chaque changement de configuration GitHub Pages requiert un accord explicite.
 - Le workflow `.github/workflows/pages.yml` est **manuel** (`workflow_dispatch` uniquement), vérifie puis construit la révision sélectionnée, et publie l’artefact `dist/` produit par ce même job via `actions/deploy-pages`. Il ne dépend d’aucun dépôt tiers au moment du build : le dépôt du site reste autonome.
 - URL canonique du site : `https://construire-resilient.github.io` (`SITE_URL`), chemin de base `/` (site utilisateur, racine du dépôt).
 - Politique d’indexation actuelle, préservée : `noindex, nofollow` dans les pages et `robots.txt` en `Disallow: /`. Tout changement d’indexation requiert une approbation explicite distincte.
-- Profil partagé repris : `bacworks/web-platform` #33, **livré et fermé le 25 décembre 2026**, révision `a0d0ef924c56fd550fdf50bfc483cb309b0731d1` (`deployment/github-pages/pages.yml` et son README). Le workflow de ce dépôt est adapté de ce modèle ; les adaptations propres au site sont listées dans `PROJECT-BASE.md`. Reste à épingler les actions sur des commits révisés avant la première publication, comme le demande le profil.
+- Profil partagé repris : `bacworks/web-platform` #33, **livré et fermé le 25 décembre 2026**, révision `a0d0ef924c56fd550fdf50bfc483cb309b0731d1` (`deployment/github-pages/pages.yml` et son README). Le workflow de ce dépôt est adapté de ce modèle, actions épinglées par SHA de commit comme le demande le profil ; les adaptations propres au site sont listées dans `PROJECT-BASE.md`.
 - La branche `gh-pages` existante sur GitHub (déploiements manuels antérieurs du `dist/` construit localement) n’est ni supprimée ni modifiée par cette procédure tant que les réglages GitHub Pages n’ont pas basculé explicitement sur le workflow. Sa suppression ou la migration des réglages Pages sont hors périmètre du ticket #5.
 
 ## 1. Identifier le commit approuvé sur Codeberg `main`
@@ -125,7 +125,6 @@ vérifiée pour le rollback (OK, SHA sélectionné == SHA attendu, ancêtre de `
 
 ## 8. Contrôles restant à faire sur GitHub Pages (après accord explicite)
 
-- Épingler les actions du workflow sur des commits révisés (demande du profil #33) avant la première publication.
 - Confirmer dans les réglages du dépôt GitHub que la source Pages est « GitHub Actions » (et non plus la branche `gh-pages`) avant le premier dispatch ; décider alors du sort de la branche `gh-pages`, hors périmètre du ticket #5.
 - Protéger si souhaité l’environnement `github-pages` (approbations requises) et restreindre qui peut lancer le workflow.
 - Exécuter un premier dispatch manuel, puis les contrôles de l’étape 5 sur le site réel, y compris l’absence de routes Keystatic et le comportement des formulaires désactivés.
