@@ -4,6 +4,10 @@
   "url": "https://www.cirkla.ch/",
   "publisher": "cirkla",
   "keywords": "",
+  "champs": [
+    "construire",
+    "produire"
+  ],
   "themes": [
     "circularite",
     "reemploi"

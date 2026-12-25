@@ -4,6 +4,9 @@
   "url": "https://www.ecobau.ch/fr/",
   "publisher": "ecobau",
   "keywords": "écologie cycle de vie matériaux eco-bau",
+  "champs": [
+    "construire"
+  ],
   "themes": [
     "circularite"
   ],

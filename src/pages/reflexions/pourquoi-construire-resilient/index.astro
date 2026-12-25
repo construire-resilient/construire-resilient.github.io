@@ -1,0 +1,238 @@
+---
+import Reflection from '../../../layouts/Reflection.astro';
+
+const sections = [
+  { id: 'contexte', label: 'Ordres de grandeur' },
+  { id: 'besoin', label: 'Interroger le besoin' },
+  { id: 'duree', label: 'Concevoir dans la durée' },
+  { id: 'matiere', label: 'Valeur des matériaux' },
+  { id: 'filieres', label: 'Filières et capacités' },
+  { id: 'cooperer', label: 'Coopérer' },
+  { id: 'interdependances', label: 'Au-delà du cadre bâti' },
+  { id: 'perspectives', label: 'Perspectives de travail' },
+];
+
+const context = [
+  {
+    value: '≈ 40 %',
+    meaning: 'Part des bâtiments dans la consommation finale d’énergie en Suisse.',
+    scope: 'Suisse · parc immobilier, 81 TWh',
+    status: 'Ordre de grandeur',
+    source: 'OFEN — Bâtiments',
+    url: 'https://www.bfe.admin.ch/fr/batiments',
+  },
+  {
+    value: '16–18 Mt',
+    meaning: 'Matériaux de déconstruction générés annuellement en Suisse, hors excavation et percement.',
+    scope: 'Suisse · flux annuel',
+    status: 'Ordre de grandeur',
+    source: 'OFEV — Économie circulaire',
+    url: 'https://www.bafu.admin.ch/fr/economie-circulaire',
+  },
+  {
+    value: '21 %',
+    meaning: 'Part des granulats recyclés dans l’approvisionnement vaudois en granulats en 2024.',
+    scope: 'Vaud · 2024 · granulats pour béton et graves de fondation',
+    status: 'Donnée cantonale',
+    source: 'DGE Vaud — Rapport 2024',
+    url: 'https://www.vd.ch/fileadmin/user_upload/themes/environnement/dechets/fichiers_pdf/Rapport_2024.pdf#page=2',
+  },
+];
+
+const supply = [
+  { label: 'Granulats naturels indigènes', volume: '1 175 000 m³', share: '54 %', ratio: 54, tone: 'local' },
+  { label: 'Granulats recyclés', volume: '460 300 m³', share: '21 %', ratio: 21, tone: 'recycled' },
+  { label: 'Granulats importés', volume: '533 000 m³', share: '25 %', ratio: 25, tone: 'imported' },
+];
+
+const interdependencies = [
+  {
+    field: 'Produire',
+    detail: 'Filières, compétences, capacités productives et chaînes d’approvisionnement.',
+  },
+  {
+    field: 'Vivre',
+    detail: 'Accessibilité du logement, qualité d’usage, mobilité et proximité des services.',
+  },
+  {
+    field: 'Ressources naturelles et écosystèmes',
+    detail: 'Sols, eau, énergie, matières premières et préservation des fonctions écologiques.',
+    context: 'Socle transversal aux trois champs',
+  },
+];
+
+const questions = [
+  'Comment comparer des investissements sur l’ensemble de leur cycle de vie ?',
+  'Quels modèles économiques peuvent favoriser la transformation du patrimoine existant ?',
+  'Comment renforcer les filières territoriales de matériaux et de réemploi ?',
+  'Comment développer les coopérations entre maîtres d’ouvrage, entreprises, collectivités et chercheurs ?',
+  'Quels outils et expérimentations permettraient d’éclairer ces décisions ?',
+];
+---
+
+<Reflection
+  title="Pourquoi construire résilient ?"
+  description="Préserver la valeur du cadre bâti et renforcer la résilience des territoires."
+  label="Réflexions"
+  date="Premier dossier · Construire · décembre 2026"
+  back={{ href: '/fondements/#dossiers', label: 'Retour aux fondements' }}
+  sections={sections}
+>
+  <div class="dossier-intro">
+    <p>Les décisions prises en matière de construction, de transformation et d’exploitation du patrimoine engagent des ressources, des capitaux et des coûts pour plusieurs décennies.</p>
+    <p>Construire résilient, c’est explorer les conditions dans lesquelles ces décisions peuvent contribuer à la prospérité durable des territoires, à la viabilité des entreprises et à la qualité de vie, tout en préservant les ressources dont elles dépendent.</p>
+    <p class="dossier-field">Ce dossier relève du champ <strong>Construire</strong>, consacré au cadre bâti et aux infrastructures. Le laboratoire explore aussi les champs Produire et Vivre, ainsi que le socle des ressources naturelles et des écosystèmes : ce dossier n’épuise donc pas son périmètre.</p>
+  </div>
+
+  <section id="contexte">
+    <h2>Trois ordres de grandeur pour situer le contexte</h2>
+    <ul class="context-figures" role="list">
+      {context.map(({ value, meaning, scope, status, source, url }) => (
+        <li>
+          <p class="context-value">{value}</p>
+          <p class="context-meaning">{meaning}</p>
+          <p class="context-scope">{scope}</p>
+          <p class="context-status">{status}</p>
+          <p class="context-source"><a href={url} target="_blank" rel="noopener noreferrer">{source}</a></p>
+        </li>
+      ))}
+    </ul>
+    <p>Ces trois valeurs sont des ordres de grandeur : elles situent l’ampleur des flux sans constituer un diagnostic. Le millésime n’est pas précisé par la source pour les deux premières ; la troisième porte sur l’année 2024.</p>
+  </section>
+
+  <section id="besoin">
+    <h2>Interroger le besoin avant d’investir</h2>
+    <p>Avant de construire, il convient d’examiner les possibilités offertes par le patrimoine existant : adaptation des usages, transformation, densification, mutualisation ou rénovation.</p>
+    <p>Lorsque construire devient nécessaire, la réflexion porte sur la pertinence de l’investissement, son dimensionnement et sa capacité à répondre aux besoins futurs.</p>
+  </section>
+
+  <section id="duree">
+    <h2>Concevoir et exploiter dans la durée</h2>
+    <p>La recherche d’un optimum économique ne se limite pas au coût initial de construction. Elle intègre ce que le bâtiment coûtera pour fonctionner, être entretenu, adapté puis transformé, ainsi que les ressources qu’il mobilisera pendant sa vie utile.</p>
+    <ul class="editorial-rows" role="list">
+      <li>
+        <h3>Coûts du cycle de vie</h3>
+        <p>Comparer les coûts d’investissement et d’exploitation (CAPEX et OPEX) à service équivalent, sur l’ensemble de la durée d’usage.</p>
+      </li>
+      <li>
+        <h3>Sobriété et efficacité énergétique</h3>
+        <p>Éviter les surfaces, les matériaux et les consommations qui ne répondent pas au besoin, puis rendre le même service avec moins d’énergie.</p>
+      </li>
+      <li>
+        <h3>Ressources renouvelables</h3>
+        <p>Adapter l’approvisionnement restant aux ressources du site et aux contraintes saisonnières.</p>
+      </li>
+      <li>
+        <h3>Maintenabilité et réparabilité</h3>
+        <p>Concevoir des ouvrages dont les éléments peuvent être entretenus, réparés et remplacés sans dégrader l’ensemble.</p>
+      </li>
+      <li>
+        <h3>Adaptabilité des usages</h3>
+        <p>Préserver la capacité du bâtiment à accueillir d’autres usages, d’autres occupants et d’autres exigences au fil du temps.</p>
+      </li>
+    </ul>
+    <p class="source-line">
+      <a href="https://www.ipcc.ch/report/ar6/wg3/chapter/chapter-9/" target="_blank" rel="noopener noreferrer">GIEC, AR6 (2022), chapitre 9</a>
+      · <a href="https://www.kbob.admin.ch/fr/construction-durable" target="_blank" rel="noopener noreferrer">KBOB, coûts du cycle de vie</a>
+      · <a href="https://www.kbob.admin.ch/fr/donnees-ecobilans-dans-la-construction" target="_blank" rel="noopener noreferrer">Données écobilans suisses</a>
+    </p>
+  </section>
+
+  <section id="matiere">
+    <h2>Préserver la valeur des matériaux</h2>
+    <p>Le patrimoine bâti constitue également un stock de ressources. L’entretien, la transformation, le réemploi et le recyclage ouvrent des perspectives de préservation de valeur, de réduction des besoins en ressources primaires et de développement de nouvelles activités économiques.</p>
+    <p>L’OFEV indique que sur les 16 à 18 millions de tonnes de matériaux de déconstruction produites chaque année, environ 12 millions de tonnes sont réutilisées, et que plus de 5 millions restent à réintégrer dans le circuit.</p>
+    <dl class="definitions">
+      <div>
+        <dt>Le réemploi</dt>
+        <dd>Réutiliser un élément ou un matériau dans sa fonction d’origine ou dans une fonction comparable, sans transformation de sa matière.</dd>
+      </div>
+      <div>
+        <dt>Le recyclage</dt>
+        <dd>Réintroduire une matière dans un cycle de production après transformation, souvent sous une forme différente de sa forme initiale.</dd>
+      </div>
+      <div>
+        <dt>Les autres formes de valorisation</dt>
+        <dd>Valorisation énergétique, comblement de sites d’extraction ou remblaiement : la matière est mobilisée sans être réintégrée dans un cycle de matériaux de construction.</dd>
+      </div>
+    </dl>
+    <p class="source-line">
+      <a href="https://www.bafu.admin.ch/fr/economie-circulaire" target="_blank" rel="noopener noreferrer">OFEV — Économie circulaire</a>
+      · <a href="https://www.bafu.admin.ch/dam/fr/sd-web/GHJLK9Y8D2xk/bericht_abfallwirtschaft-abfallplanung.pdf#page=20" target="_blank" rel="noopener noreferrer">Conseil fédéral, Déchets — gestion, planification, prévention et mesure (2023), § 4.3.2</a>
+    </p>
+  </section>
+
+  <section id="filieres">
+    <h2>Renforcer les filières et les capacités territoriales</h2>
+    <p>Des ressources disponibles, des savoir-faire accessibles et une diversité de fournisseurs peuvent réduire les dépendances critiques. La disponibilité des matériaux, les compétences, les capacités productives et la diversification des fournisseurs se construisent à l’échelle des filières, au-delà des entreprises prises isolément.</p>
+    <figure class="distribution">
+      <figcaption>
+        <span class="distribution-title">Approvisionnement en granulats dans le canton de Vaud en 2024</span>
+        <span class="distribution-total">Volume total : <strong>2,168 millions de m³</strong></span>
+      </figcaption>
+      <div
+        class="distribution-bar"
+        role="img"
+        aria-label={`Répartition de l’approvisionnement vaudois en granulats en 2024 : ${supply.map(({ share, label }) => `${share} de ${label.charAt(0).toLowerCase()}${label.slice(1)}`).join(', ')}.`}
+      >
+        {supply.map(({ ratio, tone }) => (
+          <span class={`bar-segment tone-${tone}`} style={`--share:${ratio}`}></span>
+        ))}
+      </div>
+      <ul class="distribution-key" role="list">
+        {supply.map(({ label, volume, share, tone }) => (
+          <li>
+            <span class={`key-swatch tone-${tone}`} aria-hidden="true"></span>
+            <span class="key-share">{share}</span>
+            <span class="key-label">{label}</span>
+            <span class="key-volume">{volume}</span>
+          </li>
+        ))}
+      </ul>
+      <p class="distribution-note">Source : DGE Vaud — Carrières, gravières, décharges et recyclage des déchets minéraux, rapport 2024, publié en décembre 2025. Les parts sont arrondies ; les granulats servent notamment au béton et aux graves de fondation.</p>
+    </figure>
+    <p>Cet exemple permet d’explorer les conditions économiques, techniques et logistiques dans lesquelles les ressources primaires et secondaires peuvent se compléter, sans opposer systématiquement production locale et importations.</p>
+    <p>La résilience suppose d’anticiper les risques, de préserver les fonctions essentielles et de garder la capacité de s’adapter. Les gains d’efficacité doivent préserver cette flexibilité.</p>
+    <p class="source-line"><a href="https://doi.org/10.1787/94e3a8ea-en" target="_blank" rel="noopener noreferrer">OCDE, Supply Chain Resilience Review (2025)</a></p>
+  </section>
+
+  <section id="cooperer">
+    <h2>Coopérer au-delà des intérêts individuels</h2>
+    <p>Les acteurs de la construction partagent des enjeux qui dépassent le périmètre de leurs propres organisations. La mutualisation des connaissances, le développement des compétences, le partage de ressources et l’expérimentation commune peuvent renforcer les capacités du secteur, tout en préservant l’indépendance et la liberté entrepreneuriale de chacun.</p>
+    <p>La coopétition, c’est-à-dire la combinaison de coopération et de concurrence entre acteurs qui restent rivaux sur d’autres terrains, constitue une piste de réflexion. Elle n’est ni une prescription ni une garantie de résultat : ses bénéfices dépendent des conditions dans lesquelles elle s’organise, et elle comporte ses propres risques.</p>
+    <p class="source-line">
+      <a href="https://www.sciencedirect.com/science/article/pii/S001985019900067X" target="_blank" rel="noopener noreferrer">Bengtsson et Kock, coopétition (2000)</a>
+      · <a href="https://www.nobelprize.org/uploads/2018/06/ostrom_lecture.pdf#page=1" target="_blank" rel="noopener noreferrer">Elinor Ostrom, gouvernance polycentrique (2009)</a>
+    </p>
+  </section>
+
+  <section id="interdependances">
+    <h2>Au-delà du cadre bâti</h2>
+    <p>Le champ Construire ne se referme pas sur lui-même : ses décisions engagent d’autres champs d’exploration du laboratoire.</p>
+    <ul class="editorial-rows interdependencies" role="list">
+      {interdependencies.map(({ field, detail, context }) => (
+        <li>
+          <h3>{field}</h3>
+          <div>
+            {context && <p class="row-context">{context}</p>}
+            <p>{detail}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+    <p>Ces interdépendances sont explorées à l’échelle du laboratoire sur la page <a href="/fondements/">Prospérité et résilience des territoires</a>.</p>
+  </section>
+
+  <section id="perspectives">
+    <h2>Perspectives de travail</h2>
+    <p>Ce premier dossier ouvre des questions plutôt qu’il ne les referme. Elles orienteront les prochaines réflexions et les premières expérimentations.</p>
+    <ul class="questions" role="list">
+      {questions.map((question) => <li>{question}</li>)}
+    </ul>
+    <p>Construire Résilient souhaite explorer ces questions, éprouver des pistes à petite échelle et rendre leurs enseignements accessibles. Le répertoire de ressources est un premier pas ; les expérimentations seront documentées à mesure qu’elles prendront forme. Les contributions, les retours d’expérience et les désaccords documentés y ont leur place.</p>
+    <div class="actions">
+      <a class="button" href="/ressources/">Explorer les ressources <span aria-hidden="true">→</span></a>
+      <a class="text-link" href="/#contact">Contribuer à la réflexion <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+</Reflection>

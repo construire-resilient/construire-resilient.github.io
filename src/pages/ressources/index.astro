@@ -2,4 +2,4 @@
 import Base from '../../layouts/Base.astro'; import SiteContent from '../../components/SiteContent.astro'; import {getHome,getResources} from '../../lib/content';
 const home=await getHome(),resources=await getResources();
 ---
-<Base title={`${home.directoryHeading} | Construire Résilient`} description={home.directoryIntro} interactive><SiteContent home={home} resources={resources} isDirectory={true}/></Base>
+<Base title={`${home.directoryHeading} | Construire Résilient`} description={home.directoryIntro} interactive theme="forest"><SiteContent home={home} resources={resources} isDirectory={true}/></Base>

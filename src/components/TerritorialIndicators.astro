@@ -1,0 +1,31 @@
+---
+import { territorialIndicators } from '../lib/content/territorial-indicators';
+---
+<section id="indicateurs">
+  <h2>Des enjeux interdépendants</h2>
+  <p>La prospérité des territoires repose sur leurs capacités économiques, humaines, sociales et naturelles. Quelques indicateurs permettent d’éclairer les transformations en cours, les vulnérabilités et les possibilités d’action. Ils servent de points de départ à nos réflexions et à nos échanges.</p>
+  <div class="indicator-list">
+    {territorialIndicators.map(({ field, context, readings, discussion }) => (
+      <div class:list={['indicator', { 'indicator-ground': context }]}>
+        <h3>{field}</h3>
+        {context && <p class="indicator-context">{context}</p>}
+        <ul class="indicator-values" role="list">
+          {readings.map(({ scope, status, value, meaning, breakdown, source, url }) => (
+            <li>
+              <p><strong>{scope}</strong><br />{status}</p>
+              <p class="indicator-value">{value}</p>
+              <p>{meaning}</p>
+              {breakdown && (
+                <ul class="indicator-breakdown">
+                  {breakdown.map((item) => <li>{item}</li>)}
+                </ul>
+              )}
+              <p class="indicator-source"><a href={url} target="_blank" rel="noopener noreferrer">{source}</a></p>
+            </li>
+          ))}
+        </ul>
+        <p class="indicator-reading"><strong>Axes de réflexion</strong> · {discussion}</p>
+      </div>
+    ))}
+  </div>
+</section>

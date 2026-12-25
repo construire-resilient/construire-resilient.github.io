@@ -4,6 +4,10 @@
   "url": "https://www.vorbild-energie-klima.admin.ch/fr/construction-circulaire-un-guide-pour-les-investisseurs-et-les-maitres-douvrage",
   "publisher": "suisseenergie",
   "keywords": "investisseurs maîtres d'ouvrage wüest partner matières premières",
+  "champs": [
+    "construire",
+    "produire"
+  ],
   "themes": [
     "circularite",
     "energie-grise"

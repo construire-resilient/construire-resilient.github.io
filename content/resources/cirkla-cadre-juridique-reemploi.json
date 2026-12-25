@@ -4,6 +4,9 @@
   "url": "https://www.cirkla.ch/publications-outils/projet-innosuisse/",
   "publisher": "cirkla",
   "keywords": "contrat responsabilité autorisation innosuisse",
+  "champs": [
+    "construire"
+  ],
   "themes": [
     "reemploi"
   ],

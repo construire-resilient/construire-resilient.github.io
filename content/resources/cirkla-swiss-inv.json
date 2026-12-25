@@ -4,6 +4,9 @@
   "url": "https://www.cirkla.ch/publications-outils/swiss-inv/",
   "publisher": "cirkla",
   "keywords": "réemployables",
+  "champs": [
+    "construire"
+  ],
   "themes": [
     "reemploi"
   ],

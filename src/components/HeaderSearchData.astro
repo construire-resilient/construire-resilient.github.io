@@ -1,0 +1,13 @@
+---
+import { getResources } from '../lib/content';
+import { resourceLabel, searchText } from '../lib/content/vocabulary';
+
+const resources = await getResources();
+const data = resources.map((resource) => ({
+  title: resource.title,
+  label: resourceLabel(resource),
+  keywords: searchText(resource),
+}));
+const json = JSON.stringify(data).replace(/</g, '\\u003c');
+---
+<script type="application/json" id="header-search-data" set:html={json} />

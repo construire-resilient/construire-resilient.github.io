@@ -1,0 +1,130 @@
+# Publication GitHub Pages — Construire Résilient.
+# Adapté du profil partagé bacworks/web-platform #33 (deployment/github-pages/pages.yml),
+# révision a0d0ef924c56fd550fdf50bfc483cb309b0731d1: voir PROJECT-BASE.md pour les
+# adaptations propres à ce site. Déclenchement manuel uniquement; l'approbation réelle
+# est l'environnement protégé « github-pages » (required reviewers, à configurer sur GitHub).
+name: Publish to GitHub Pages
+
+"on":
+  workflow_dispatch:
+    inputs:
+      ref:
+        # Adaptation locale au modèle du profil : sélection explicite de la révision
+        # (branche, tag ou SHA déjà synchronisé dans main), requise pour le rollback.
+        description: "Révision à publier : branche, tag ou SHA complet déjà présent dans main"
+        required: true
+        default: main
+        type: string
+      confirm_commit:
+        description: "SHA complet du commit publié (doit correspondre au HEAD vérifié)"
+        required: true
+        type: string
+      base_path:
+        description: "Préfixe de déploiement — doit rester vide pour ce site utilisateur servi à la racine"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Verify and build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+    steps:
+      - name: Check out the selected revision
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Refuse anything but the confirmed commit on main
+        env:
+          CONFIRM_COMMIT: ${{ inputs.confirm_commit }}
+          BASE_PATH: ${{ inputs.base_path }}
+        shell: bash
+        run: |
+          if [ -n "$BASE_PATH" ]; then
+            echo "base_path doit être vide pour ce site servi à la racine." >&2
+            exit 1
+          fi
+          HEAD_SHA=$(git rev-parse HEAD)
+          if [ "$CONFIRM_COMMIT" != "$HEAD_SHA" ]; then
+            echo "confirm_commit ($CONFIRM_COMMIT) ne correspond pas au commit vérifié ($HEAD_SHA)." >&2
+            exit 1
+          fi
+          git fetch --no-tags origin main
+          if ! git merge-base --is-ancestor "$HEAD_SHA" FETCH_HEAD; then
+            echo "La révision sélectionnée n'est pas un ancêtre de main : synchronisation ou révision invalide." >&2
+            exit 1
+          fi
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      # SITE_URL : variable de dépôt du profil, avec repli explicite sur l'origine de ce site
+      # (jamais example.invalid). SITE_INDEXING est transmise comme dans le profil mais sans
+      # effet ici : sitemap/noindex restent codés dans le site tant qu'aucune approbation
+      # d'indexation n'a été donnée.
+      - name: Install and verify (check, build, tests incl. Keystatic leak checks)
+        env:
+          SITE_URL: ${{ vars.SITE_URL || 'https://construire-resilient.github.io' }}
+          SITE_INDEXING: ${{ vars.SITE_INDEXING || 'preview' }}
+          SITE_BASE_PATH: ${{ inputs.base_path }}
+        run: |
+          npm ci
+          npm run verify
+
+      - name: Contrôler l'artefact
+        shell: bash
+        run: |
+          test -f dist/index.html
+          test ! -e dist/keystatic
+          test ! -e dist/api
+          grep -q 'rel="canonical" href="https://construire-resilient.github.io/"' dist/index.html
+          grep -q 'content="noindex, nofollow"' dist/index.html
+
+      # Le job de déploiement publie exactement cet artefact ; il ne reconstruit pas.
+      - name: Upload the verified artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./dist
+
+      - name: Record the published commit
+        run: |
+          {
+            echo "### GitHub Pages publication"
+            echo "- Commit: $(git rev-parse HEAD)"
+            echo "- Base path: '${{ inputs.base_path }}' (empty = root)"
+            echo "- Artifact: dist/ uploaded by the build job; the deploy job publishes it unchanged"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  deploy:
+    name: Publish to GitHub Pages
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    steps:
+      - name: Deploy the verified artifact
+        id: deployment
+        uses: actions/deploy-pages@v4

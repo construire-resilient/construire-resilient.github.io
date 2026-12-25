@@ -1,16 +1,40 @@
 // Source unique du vocabulaire : facettes, termes, groupes de filtres.
 // Keystatic (options), Zod (enums), filtres du répertoire et recherche en dérivent.
 // Modifier un identifiant (slug) impose de migrer les fichiers de content/resources/.
+// Renommer un libellé n'y touche pas : les facettes `profiles` et `moments` gardent leurs
+// identifiants bien qu'elles ne soient plus proposées comme filtres (voir filterGroups).
 type Term = { slug: string; label: string; synonyms?: string[]; parent?: string; selectable?: boolean };
 const t = <const T extends readonly Term[]>(list: T) => list;
 
 export const terms = {
+  // Champs d'exploration du laboratoire (accueil, section « champs »). Une ressource en relève
+  // d'au moins un et peut en relever plusieurs : la classification reste multidimensionnelle.
+  // « Ressources naturelles et écosystèmes » est le socle transversal des trois champs, pas un
+  // quatrième champ ; il ne figure donc pas ici.
+  champ: t([
+    { slug: 'construire', label: 'Construire', synonyms: ['cadre bâti', 'infrastructures'] },
+    { slug: 'produire', label: 'Produire', synonyms: ['économie productive', 'filières'] },
+    { slug: 'vivre', label: 'Vivre', synonyms: ['qualité de vie', 'cohésion sociale'] },
+  ]),
   theme: t([
     { slug: 'circularite', label: 'Circularité' },
     { slug: 'reemploi', label: 'Réemploi', synonyms: ['réutilisation', 'seconde vie', 'éléments de construction'] },
     { slug: 'energie', label: 'Énergie' },
     { slug: 'energie-grise', label: 'Énergie grise', synonyms: ['émissions grises', 'empreinte carbone des matériaux', 'gaz à effet de serre'] },
     { slug: 'transformation-bati', label: 'Transformation du bâti existant', synonyms: ['rénovation', 'transformer plutôt que démolir', 'surélévation', 'déconstruction'] },
+    // Thématiques ouvertes à l'ensemble des enjeux territoriaux : elles reprennent les sujets
+    // des trois champs d'exploration et du socle commun présentés sur l'accueil. Un terme sans
+    // ressource reste masqué par visibleTerms : aucune catégorie vide n'est affichée.
+    { slug: 'formation-competences', label: 'Formation et compétences' },
+    { slug: 'infrastructures', label: 'Infrastructures' },
+    { slug: 'patrimoine-amenagement', label: 'Patrimoine et aménagement' },
+    { slug: 'economie-territoriale', label: 'Économie territoriale', synonyms: ['économie locale', 'ancrage local', 'modèles économiques territoriaux'] },
+    { slug: 'entreprises-filieres', label: 'Entreprises et filières' },
+    { slug: 'alimentation', label: 'Alimentation' },
+    { slug: 'mobilite-proximite', label: 'Usages, mobilité et proximité' },
+    { slug: 'cohesion-sociale', label: 'Cohésion sociale' },
+    { slug: 'gouvernance-adaptation', label: 'Gouvernance et adaptation collective' },
+    { slug: 'ressources-naturelles', label: 'Ressources naturelles et écosystèmes' },
   ]),
   type: t([
     { slug: 'outils', label: 'Outil' },
@@ -19,6 +43,8 @@ export const terms = {
     { slug: 'referentiel-mesure', label: 'Référentiel et mesure', synonyms: ['indicateur', 'SIA 2032', 'bilan carbone'] },
     { slug: 'cadre-legal', label: 'Cadre légal', synonyms: ['loi', 'ordonnance', 'directive'] },
     { slug: 'etude', label: 'Étude' },
+    // Ouvrage édité : livre, guide ou manuel publié, distinct d'une étude ou d'un outil en ligne.
+    { slug: 'ouvrage', label: 'Ouvrage', synonyms: ['livre', 'manuel'] },
   ]),
   profil: t([
     { slug: 'maitre', label: 'Maîtrise d’ouvrage' },
@@ -48,6 +74,8 @@ export const terms = {
     { slug: 'neuchatel', label: 'Neuchâtel', parent: 'romandie' },
     { slug: 'jura', label: 'Jura', parent: 'romandie' },
     { slug: 'berne', label: 'Berne · Jura bernois', parent: 'romandie' },
+    // Territoire hors Suisse romande : un ouvrage ou une ressource de portée internationale.
+    { slug: 'international', label: 'International' },
   ]),
 } as const;
 
@@ -62,25 +90,37 @@ export const organisationKinds = [
 export type FacetId = keyof typeof terms;
 export type TermSlug<F extends FacetId> = (typeof terms)[F][number]['slug'];
 
-// `field` : nom du champ dans le contenu d'une ressource ; `required` : au moins un terme exigé.
+// `field` : nom du champ dans le contenu d'une ressource ; `attr` : clé `dataset` de l'attribut
+// data-* porté par la carte (data-profils → dataset.profils) ; `required` : au moins un terme exigé.
 export const facets = {
-  theme: { label: 'Thèmes', field: 'themes', required: true },
-  type: { label: 'Types', field: 'types', required: true },
-  profil: { label: 'Profils', field: 'profiles', required: true },
-  moment: { label: 'Moments du projet', field: 'moments', required: true },
-  territoire: { label: 'Territoires', field: 'territories', required: true },
-} as const satisfies Record<FacetId, { label: string; field: string; required: boolean }>;
+  champ: { label: 'Champs d’exploration', field: 'champs', attr: 'champs', required: true },
+  theme: { label: 'Thématiques', field: 'themes', attr: 'themes', required: true },
+  type: { label: 'Types de ressource', field: 'types', attr: 'types', required: true },
+  profil: { label: 'Publics concernés', field: 'profiles', attr: 'profils', required: true },
+  moment: { label: 'Phases du projet', field: 'moments', attr: 'moments', required: true },
+  territoire: { label: 'Territoires', field: 'territories', attr: 'territoires', required: true },
+} as const satisfies Record<FacetId, { label: string; field: string; attr: string; required: boolean }>;
 
-// Groupes affichés dans le répertoire ; `id` sert aux attributs data-facet.
+// Groupes affichés dans le répertoire ; `id` sert aux attributs data-group.
+// Quatre filtres principaux, chacun sur une seule facette : Champ d'exploration, Thématique,
+// Type de ressource et Territoire. `profiles` et `moments` ne sont plus proposés comme filtres :
+// leurs métadonnées restent dans les ressources, validées par Zod, éditables dans Keystatic et
+// interrogées par la recherche.
+// `minTerms` : nombre de choix visibles à partir duquel le groupe est affiché. Le champ
+// d'exploration n'apparaît qu'à partir de deux champs représentés : un seul champ ne filtre rien.
+// Les autres groupes restent affichés comme auparavant, même avec un seul choix utile.
 export const filterGroups = [
-  { id: 'theme', label: 'Thèmes et types', summary: 'Tous les thèmes', instruction: 'Choisir un ou plusieurs thèmes', facets: ['theme', 'type'] },
-  { id: 'profil', label: 'Votre profil', summary: 'Tous les profils', instruction: 'Choisir un ou plusieurs profils', facets: ['profil'] },
-  { id: 'moment', label: 'Moment du projet', summary: 'Tous les moments', instruction: 'Choisir un ou plusieurs moments', facets: ['moment'] },
-  { id: 'territoire', label: 'Territoire', summary: 'Tous les territoires', instruction: 'Choisir un ou plusieurs territoires', facets: ['territoire'] },
-] as const satisfies readonly { id: string; label: string; summary: string; instruction: string; facets: readonly FacetId[] }[];
+  { id: 'champ', label: 'Champ d’exploration', minTerms: 2, facets: [{ id: 'champ', label: 'Champ d’exploration', summary: 'Tous les champs', instruction: 'Choisir un ou plusieurs champs d’exploration' }] },
+  { id: 'theme', label: 'Thématique', facets: [{ id: 'theme', label: 'Thématique', summary: 'Toutes les thématiques', instruction: 'Choisir une ou plusieurs thématiques' }] },
+  { id: 'type', label: 'Type de ressource', facets: [{ id: 'type', label: 'Type de ressource', summary: 'Tous les types', instruction: 'Choisir un ou plusieurs types de ressource' }] },
+  { id: 'territoire', label: 'Territoire', facets: [{ id: 'territoire', label: 'Territoire', summary: 'Tous les territoires', instruction: 'Choisir un ou plusieurs territoires' }] },
+] as const satisfies readonly { id: string; label: string; minTerms?: number; facets: readonly { id: FacetId; label: string; summary: string; instruction: string }[] }[];
 
 export const kindValues = organisationKinds.map((k) => k.value) as unknown as [(typeof organisationKinds)[number]['value'], ...(typeof organisationKinds)[number]['value'][]];
+
+// Facettes dans l'ordre du vocabulaire.
 export const facetIds = Object.keys(terms) as FacetId[];
+
 export const slugs = <F extends FacetId>(facet: F) => terms[facet].map((x) => x.slug) as unknown as [TermSlug<F>, ...TermSlug<F>[]];
 export const termOptions = (facet: FacetId) => terms[facet].map((x) => ({ label: x.label, value: x.slug }));
 
@@ -91,12 +131,12 @@ export const ancestors = (facet: FacetId, slug: string): string[] => {
   return out;
 };
 
-export type ResourceTerms = { themes: readonly string[]; types: readonly string[]; profiles: readonly string[]; moments: readonly string[]; territories: readonly string[] };
+export type ResourceTerms = { champs: readonly string[]; themes: readonly string[]; types: readonly string[]; profiles: readonly string[]; moments: readonly string[]; territories: readonly string[] };
 const used = (resources: readonly ResourceTerms[], facet: FacetId) => resources.flatMap((r) => r[facets[facet].field]);
 
-// Synonymes des termes d'une ressource, ajoutés à la recherche (thèmes, types, moments).
+// Synonymes des termes d'une ressource, ajoutés à la recherche (champs, thèmes, types, phases).
 export const synonymsFor = (r: ResourceTerms) =>
-  (['theme', 'type', 'moment'] as const).flatMap((f) => r[facets[f].field].flatMap((s) => find(f, s)?.synonyms ?? []));
+  (['champ', 'theme', 'type', 'moment'] as const).flatMap((f) => r[facets[f].field].flatMap((s) => find(f, s)?.synonyms ?? []));
 
 // Termes à proposer dans les filtres : sélectionnables et couverts par au moins une ressource.
 // Un terme territorial est couvert par ses ancêtres et ses descendants utilisés.
@@ -108,6 +148,16 @@ export function visibleTerms(facet: FacetId, resources: readonly ResourceTerms[]
     return u.includes(x.slug) || u.some((v) => ancestors(facet, v).includes(x.slug) || ancestors(facet, x.slug).includes(v));
   });
 }
+
+// Groupes réellement utiles : un groupe n'est affiché que si ses facettes offrent au moins
+// `minTerms` choix visibles (1 par défaut). Le champ d'exploration n'apparaît donc que lorsque
+// plusieurs champs sont représentés dans le répertoire ; aucune catégorie vide n'est affichée.
+export const visibleFilterGroups = (resources: readonly ResourceTerms[]) =>
+  filterGroups.filter((g) => {
+    let n = 0;
+    for (const f of g.facets) n += visibleTerms(f.id, resources).length;
+    return n >= (('minTerms' in g ? g.minTerms : undefined) ?? 1);
+  });
 
 // Contrôles à la construction : erreurs bloquantes et informations.
 export function checkResources(resources: readonly (ResourceTerms & { title: string })[]) {
@@ -124,7 +174,17 @@ export function checkResources(resources: readonly (ResourceTerms & { title: str
 }
 
 // Étiquette affichée au-dessus du titre : organisation puis types (ordre du vocabulaire).
+// Une ressource documentaire autonome n'a pas d'organisation : l'étiquette porte alors ses
+// seuls types, l'éditeur relevant de la notice bibliographique et non d'un acteur référencé.
 export const typeLabels = (r: { types: readonly string[] }) => terms.type.filter((x) => r.types.includes(x.slug)).map((x) => x.label);
-export const resourceLabel = (r: { types: readonly string[]; publisher: { name: string } }) => [r.publisher.name, typeLabels(r).join(', ')].filter(Boolean).join(' · ');
-// Texte de recherche invisible : mots-clés libres, organisation et synonymes des termes.
-export const searchText = (r: ResourceTerms & { keywords: string; publisher: { name: string } }) => [r.keywords, r.publisher.name, ...synonymsFor(r)].join(' ').trim();
+export const resourceLabel = (r: { types: readonly string[]; publisher?: { name: string } | null }) => [r.publisher?.name ?? '', typeLabels(r).join(', ')].filter(Boolean).join(' · ');
+// Notice bibliographique sobre : auteurs, éditeur, année et ISBN, sans mention vide.
+// `omitPublisher` sert au tableau, où l'éditeur occupe déjà la colonne « Publié par ».
+export const bibliographyLine = (
+  b: { authors: readonly string[]; publisher: string | null; year: number | null; isbn: string | null },
+  { omitPublisher = false }: { omitPublisher?: boolean } = {},
+) => [...(b.authors.length ? [b.authors.join(', ')] : []), ...(b.publisher && !omitPublisher ? [b.publisher] : []), ...(b.year ? [String(b.year)] : []), ...(b.isbn ? [`ISBN ${b.isbn}`] : [])].join(' · ');
+// Texte de recherche invisible : mots-clés libres, organisation, métadonnées bibliographiques
+// (auteurs, éditeur, année, ISBN) et synonymes des termes.
+export const searchText = (r: ResourceTerms & { keywords: string; publisher?: { name: string } | null; bibliography?: { authors: readonly string[]; publisher: string | null; year: number | null; isbn: string | null } | null }) =>
+  [r.keywords, r.publisher?.name ?? '', ...(r.bibliography?.authors ?? []), r.bibliography?.publisher ?? '', r.bibliography?.year ?? '', r.bibliography?.isbn ?? '', ...synonymsFor(r)].join(' ').trim();

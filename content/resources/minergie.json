@@ -4,6 +4,9 @@
   "url": "https://www.minergie.ch/fr",
   "publisher": "association-minergie",
   "keywords": "label solaire rénovation",
+  "champs": [
+    "construire"
+  ],
   "themes": [
     "energie"
   ],

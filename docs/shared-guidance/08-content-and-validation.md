@@ -4,14 +4,15 @@
 
 A site built from `templates/astro-site` has a small content boundary in `src/lib/content/`:
 
-- `types.ts` defines the `HomeContent` contract used by the page.
-- `index.ts` exposes `getHome()` to the application and selects the current adapter.
-- `keystatic.ts` uses the Keystatic Reader API on the server or during the static build, validates the result and maps it to the contract.
+- `types.ts` defines the `HomeContent` contract used by the page and the `ContentAdapter` interface for server-side reads.
+- `index.ts` exposes `getHome()`, selects the adapter and validates its output against the site contract.
+- `keystatic.ts` uses the Keystatic Reader API on the server or during the static build.
+- `keystatic-editor.mjs` provides the editor integration and sitemap exclusion used by the Astro config in both profiles.
 - `schema.ts` validates the contract with Zod. The initial home schema is strict and rejects missing, blank or unexpected properties.
 
 Pages should use this boundary rather than importing the Keystatic Reader directly. When adding a project-specific content field, update the Keystatic editor schema, the contract, validation, adapter, rendering and tests together. Keep each model aligned with the approved content and editorial workflow. A new collection, resource model or additional interface is added only when required by that project.
 
-A future provider can implement the same operations and map its data to the website contract. Do not assume the providers have interchangeable capabilities, media, drafts, permissions, languages or rendering modes. Test actual semantics and security. Do not implement speculative adapters, an authentication layer or a generic plugin system merely to anticipate a change. The adapter lives in the site repository; the built site does not require web-platform.
+To adopt a new provider, implement `ContentAdapter`, map its data to the website contract, and change the adapter import in `index.ts`. Update the editor integration in `astro.config.mjs`, the dependencies and the provider-specific tests as part of the same change. Do not assume the providers have interchangeable capabilities, media, drafts, permissions, languages or rendering modes. Test actual semantics and security. Do not implement speculative adapters, an authentication layer or a generic plugin system merely to anticipate a change. The adapter lives in the site repository; the built site does not require web-platform.
 
 ## Zod and trust boundaries
 

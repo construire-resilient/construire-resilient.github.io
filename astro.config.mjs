@@ -14,10 +14,14 @@ for (const f of ['content/analytics.json','content/consent.json']) {
 
 const mode = process.env.NODE_ENV === 'production' ? 'production' : 'development';
 const siteURL = parseSiteUrl(process.env.SITE_URL || loadEnv(mode, process.cwd(), 'SITE_URL').SITE_URL || 'https://example.invalid');
+// Chemin de base (profil GitHub Pages web-platform #33) : ce site utilisateur est servi à la racine, donc « / » par défaut.
+const rawBasePath = process.env.SITE_BASE_PATH || '/';
+const basePath = rawBasePath === '/' ? '/' : `/${rawBasePath.replace(/^\/+|\/+$/g, '')}/`;
 
 // Replace the reserved domain before publishing. Keystatic is local-only.
 export default defineConfig({
   site: siteURL,
+  base: basePath,
   output: 'static',
   devToolbar: { enabled: false },
   integrations: [

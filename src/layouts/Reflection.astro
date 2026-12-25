@@ -1,0 +1,42 @@
+---
+import Base from './Base.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import HeaderSearchData from '../components/HeaderSearchData.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  label: string;
+  date: string;
+  back: { href: string; label: string };
+  sections: { id: string; label: string }[];
+}
+const { title, description, label, date, back, sections } = Astro.props;
+---
+<Base title={title + ' | Construire Résilient'} description={description} theme="slate" headerNavigation>
+  <SiteHeader />
+  <HeaderSearchData />
+  <main id="contenu" class="reflection">
+    <div class="wrap">
+      <a class="text-link back" href={back.href}><span aria-hidden="true">←</span> {back.label}</a>
+      <div class="dir-intro reflection-intro">
+        <div><p class="label">{label}</p></div>
+        <div>
+          <h1>{title}</h1>
+          <p class="reflection-lead">{description}</p>
+          <p class="reflection-date">{date}</p>
+        </div>
+      </div>
+      <div class="grid reflection-body">
+        <nav class="section-nav" aria-label="Dans cette page">
+          {sections.map(({ id, label }) => <a href={'#' + id}>{label}</a>)}
+        </nav>
+        <article>
+          <slot />
+        </article>
+      </div>
+    </div>
+  </main>
+  <SiteFooter />
+</Base>

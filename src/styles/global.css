@@ -6,11 +6,19 @@
 @font-face{font-family:'Source Sans 3';src:url(/assets/fonts/Source-Sans-3-1.ttf) format('truetype');font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:'Source Sans 3';src:url(/assets/fonts/Source-Sans-3-2.ttf) format('truetype');font-weight:700;font-style:normal;font-display:swap}
 
-:root{--bg:#f8f5ef;--ink:#392b24;--sub:#625046;--accent:#86442a;--line:#c5b5a1;--pale:#eee2d4;--surface:#fffdf9;--navy:#654433;--on:#fffaf3;--navy-sub:#f4e9df;--focus:#b75f32}
+/* Nuances terreuses partagées par les surfaces du site. */
+:root {
+  --terre-roche-profonde: #251c18;
+  --terre-creme: #fffaf3;
+  --terre-sable-clair: #eadbd0;
+  --terre-cuivre-clair: #efba92;
+}
+
+:root{--bg:#f8f5ef;--ink:#392b24;--sub:#625046;--accent:#86442a;--line:#c5b5a1;--pale:#eee2d4;--surface:#fffdf9;--navy:#654433;--on:var(--terre-creme);--navy-sub:#f4e9df;--focus:#b75f32}
 body{font-family:'Source Sans 3',system-ui,sans-serif;font-size:17px;line-height:1.6}
 h1,h2,h3,.brand,.eyebrow,.label{font-family:Montserrat,system-ui,sans-serif}.hero h1 em{font-family:Montserrat,system-ui,sans-serif;color:#9a492c;font-style:normal;font-weight:700}.brand{display:flex;align-items:center;gap:10px;max-width:none;font-size:17px;line-height:1.12;letter-spacing:-.035em;color:var(--ink)}.brand img{width:42px;height:44px;object-fit:contain;flex:none}.brand .brand-name{color:var(--ink);max-width:120px}.foot .brand{font-size:16px}.foot .brand img{width:34px;height:36px}.head{min-height:86px}.hero-image{background:#e8ddd0}.filter{border-color:#ddc6b2;color:#fffaf3}.filter:hover{background:#815944}.filter[aria-pressed=true]{background:#f8f0e5;color:#392b24;border-color:#f8f0e5}.directory .label,.agenda .label{color:#f0d4b9}.card{border-color:#cfb6a4}.card .tag{color:#f1dac7}.card p,.directory-note{color:#f6ece2}.count{color:#fff6ec}.button.primary{background:#f8f0e5;border-color:#f8f0e5;color:#392b24}.button:hover{filter:brightness(.95)}.badge{border-color:#e0c7b5;color:#fff8f0}.agenda p{color:#f5ebe0}.searchrow input{background:#fffefa;color:#392b24;border-color:#e1cebb}.form .button{background:#654433;border-color:#654433;color:#fff}.draft .button{color:var(--ink)}
 @media(max-width:700px){.brand{font-size:17px}.brand img{width:39px;height:41px}.head{padding:14px 0 7px}.foot .brand{display:flex}.hero h1{font-size:clamp(38px,9vw,52px)}}
-@media(prefers-color-scheme:dark){:root{--bg:#251c18;--ink:#fff6ed;--sub:#eadbd0;--accent:#efba92;--line:#9a8271;--pale:#392a22;--surface:#38281f;--navy:#463024}.hero h1 em{color:#efba92}.form .button{background:#f0d7c2;border-color:#f0d7c2;color:#34231b}}
+@media(prefers-color-scheme:dark){:root{--bg:var(--terre-roche-profonde);--ink:#fff6ed;--sub:var(--terre-sable-clair);--accent:var(--terre-cuivre-clair);--line:#9a8271;--pale:#392a22;--surface:#38281f;--navy:#463024}.hero h1 em{color:#efba92}.form .button{background:#f0d7c2;border-color:#f0d7c2;color:#34231b}}
 
 /* Variante forêt : ajout du vert sapin à la palette terre de la planche. */
 :root{--foret:#234d3f;--foret-clair:#e8eee5;--foret-accent:#345a48}
@@ -103,13 +111,16 @@ h1,h2,h3,.brand,.eyebrow,.label{font-family:Montserrat,system-ui,sans-serif}.her
 .menu-toggle{display:none;align-items:center;justify-content:center;width:44px;height:44px;background:transparent;border:1px solid var(--line);border-radius:5px;color:var(--ink);cursor:pointer}.menu-toggle svg,.icon-action svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 #repertoire .facet-grid{margin-top:5px;max-width:none;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.results-bar{margin-top:16px}#repertoire .resources{margin-top:18px}
 .table-legend{display:flex;flex-wrap:wrap;gap:8px 20px;color:var(--sub);font-size:14px;margin:0 0 12px}.table-legend span{display:inline-flex;align-items:center;gap:6px}.table-legend svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.table-actions{min-width:110px;white-space:nowrap}.resource-table .icon-action{display:inline-flex;width:44px;height:44px;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:4px;text-decoration:none;vertical-align:middle;margin-right:4px}.resource-table .icon-action:hover{background:var(--pale)}
-@media(max-width:700px){
+@media(max-width:850px){
  .head{position:relative;display:grid;grid-template-columns:42px minmax(0,1fr) 44px;gap:10px;align-items:center;min-height:68px;padding:10px 0}
  .head .brand{grid-column:1;grid-row:1;width:42px;max-width:42px}.head .brand img{width:39px;height:41px}.head .brand .brand-name{display:none}
  .head .header-search{grid-column:2;grid-row:1;margin:0;width:100%;justify-self:stretch}.header-search input{padding:9px 9px;font-size:15px}.header-search button{width:40px;flex:none}
  .menu-toggle{display:flex;grid-column:3;grid-row:1}.head nav{display:none;position:absolute;top:100%;right:0;z-index:110;width:min(260px,100%);padding:8px 14px;background:var(--surface);border:1px solid var(--line);border-radius:5px;box-shadow:0 5px 14px #0002;overflow:visible}.header.menu-open nav{display:flex;flex-direction:column;align-items:stretch;gap:0}.head nav a{min-height:44px;display:flex;align-items:center}
- #repertoire .facet-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.multi fieldset{max-height:260px}.suggestions{max-height:260px}
+ .suggestions{max-height:260px}
  :where(section, #repertoire, #criteres, #proposer){scroll-margin-top:82px}
+}
+@media(max-width:700px){
+ #repertoire .facet-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.multi fieldset{max-height:260px}
 }
 
 
@@ -171,3 +182,6 @@ h1,h2,h3,.brand,.eyebrow,.label{font-family:Montserrat,system-ui,sans-serif}.her
 
 .resource-title-link,.legal-page a{text-decoration:underline;text-underline-offset:3px}
 .legal-page h1{line-height:1.15;letter-spacing:-.035em;margin-bottom:.45em}.legal-page h2{line-height:1.25}
+
+/* Hero (ordinateur) : resserrer les espacements internes de la colonne droite ; l’alignement sur le bas de l’accroche est assuré par la grille existante, sans hauteur fixe. */
+@media(min-width:701px){.hero .intro-right p{margin-bottom:10px}.hero .hero-actions{row-gap:6px}}
